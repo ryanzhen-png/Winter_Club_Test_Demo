@@ -1,182 +1,67 @@
 ﻿<!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dark Kitsune | Moonlit Grove</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Winter Club | Game Library</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 76% 35%,#452061,transparent 48%),#0c0918;color:#fff8ee;font:17px/1.6 system-ui}
-main,header{width:min(88%,1240px);margin:auto}
-header,nav,section{display:flex;align-items:center;justify-content:space-between}
-header{padding:26px 0;border-bottom:1px solid #ffffff29;font-weight:bold}
-nav{gap:26px;font-size:14px}
-a{color:inherit;text-decoration:none}
-a:hover{color:#ff9865}
-section{padding:clamp(28px,5vh,64px) 0}
-svg{width:49%;filter:drop-shadow(0 0 36px #ab66ff33)}
-small{color:#ff9969;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
-h1{font:1000 clamp(66px,8.6vw,134px)/.91 system-ui;letter-spacing:-.066em;margin:24px 0}
-span{color:#ff885c}
-p{color:#d0c6df;max-width:430px}
-.play{display:inline-block;background:#ff9865;color:#170e21;padding:15px 29px;border-radius:9px;font-weight:800;margin-top:16px}
-.play:hover{background:#ffcf97;color:#170e21}
-#guide{border-top:1px solid #ffffff29;display:grid;grid-template-columns:repeat(3,1fr);gap:5vw;align-items:start}
-h2{margin:8px 0;font-size:26px}article p{margin:0}
-@media(max-width:740px){section{flex-direction:column}svg{order:-1;width:min(82%,330px)}h1{font-size:16vw}#guide{grid-template-columns:1fr}nav{gap:12px}header{font-size:14px}small{font-size:11px}}
-body{background:radial-gradient(ellipse 56% 650px at 76% 310px,#482265,transparent),#0c0918}
-header{flex-wrap:wrap;gap:14px}
-nav{flex-wrap:wrap}
-#guide,.chapter,footer{border-top:1px solid #ffffff29;padding:50px 0}
-.chapter{display:block}
-.chapter h2{font-size:clamp(32px,4vw,56px);letter-spacing:-.04em;line-height:1.1}
-.chapter p{max-width:670px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:14px;margin-top:28px}
-.fruit{background:linear-gradient(140deg,#241939,#151024);border:1px solid #ffffff19;border-radius:18px;padding:22px}
-.fruit b{display:block;font-size:21px;color:var(--t)}
-.fruit img{display:block;width:155px;max-width:100%;margin:auto;filter:drop-shadow(0 0 20px color-mix(in srgb,var(--t) 28%,transparent))}
-.fruit{text-align:center}
-video{width:100%;display:block;aspect-ratio:16/9;background:#100d21;border-radius:16px;margin:24px 0 14px}
-.watch{display:inline-block;padding:16px;color:#ffba99;font-weight:bold}
-#watch{scroll-margin-top:12px}
-#watch a{color:#ffba99;text-decoration:underline}
-.fruit div{color:#dacde9;font-size:15px}
-select{font:inherit;background:#261b39;color:white;border:1px solid #967cb7;border-radius:8px;padding:10px;max-width:100%}
-label{display:block;margin-bottom:8px;font-weight:bold}
-#round{display:flex;align-items:center;gap:32px;flex-wrap:wrap;background:#1c142d;padding:24px;border-radius:18px;margin-top:28px}
-#round strong{font:bold 48px monospace;color:#ffac80}
-#round p{flex:1 1 240px;margin:0}
-details{padding:18px 0;border-bottom:1px solid #ffffff24}
-summary{cursor:pointer;font-size:20px;font-weight:700}
-summary::marker{color:#ff9865}
-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:22px}
-footer .play{margin:0}
-kbd{border:1px solid #77658d;background:#291d3e;border-radius:5px;padding:2px 6px;color:white}
-@media(max-width:740px){nav{font-size:13px;width:100%;justify-content:center}#round{gap:16px}header{justify-content:center}#guide{gap:32px}}
+body{margin:0;background:radial-gradient(ellipse at 12% 0,#213252,transparent 48%),#0a101e;color:#f6f8ff;font:16px/1.5 system-ui,sans-serif;min-height:100vh}
+main,header{width:min(1160px,92%);margin:auto}
+header{display:flex;align-items:center;gap:12px;padding:22px 0;border-bottom:1px solid #ffffff24;font-size:19px;font-weight:800}
+header svg{width:36px;color:#87ecff}
+h1{font-size:clamp(40px,6vw,74px);line-height:1.1;letter-spacing:-.055em;margin:40px 0 30px}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:22px;padding-bottom:46px}
+article{background:#151f33;border:1px solid #ffffff1c;border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.art{width:100%;aspect-ratio:2;object-fit:cover;display:block;background:#10182c}
+.content{padding:20px;display:flex;flex-direction:column;flex:1}
+h2{font-size:26px;letter-spacing:-.03em;line-height:1.2;margin:0}
+p{color:#c3cde0;margin:8px 0 22px}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:12px 16px;margin-top:auto}
+a{color:#e0edff;font-weight:700;font-size:15px;text-underline-offset:4px}
+a:first-child{background:var(--accent,#86e9ed);color:#101827;padding:11px 17px;border-radius:10px;text-decoration:none}
+a:hover{color:white}a:first-child:hover{background:white;color:#101827}
+a:focus-visible{outline:3px solid white;outline-offset:4px}
 </style>
-<header><a href="index.html">DARK<span>_KITSUNE</span></a><nav><a href="#guide">How to play</a><a href="#fruit">Fruit guide</a><a href="#skins">Skins</a><a href="fisch-local.html">Fisch ↗</a></nav></header>
+</head>
+<body>
+<header><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="currentColor" stroke-width="3" stroke-linecap="round"><path id="flake" d="M20 2v36M14 6l6 6 6-6M14 34l6-6 6 6" fill="none"/><use href="#flake" transform="rotate(60 20 20)"/><use href="#flake" transform="rotate(120 20 20)"/></g></svg>Winter Club</header>
 <main>
-<section>
-<div>
-<small>Moonlit Grove &nbsp; / &nbsp; 3D arcade</small>
-<h1>DARK<br><span>KITSUNE</span></h1>
-<p>Race through the grove, collect rare fruit and dodge thieves before time runs out. Take on ten levels solo or challenge a friend on one keyboard.</p>
-<a class="play" href="Dark_Kitsune/index.html">▶ &nbsp; Play Dark Kitsune</a>
-<a class="watch" href="#trailer">Watch trailer ↓</a>
-</div>
-<svg viewBox="0 0 560 540" role="img" aria-label="Angular orange fox mask against a violet moon">
-<defs>
-<linearGradient id="moon" x2="0" y2="1"><stop stop-color="#e4caff"/><stop offset="1" stop-color="#843aff"/></linearGradient>
-<g id="half">
-<path fill="#271435" d="M280 471L76 312 109 245 51 42 234 149 280 142Z"/>
-<path fill="#ff764e" d="M280 444L90 309 130 242 68 64 244 168 280 160Z"/>
-<path fill="#72254a" d="M101 108L149 228 202 174Z"/>
-<path fill="#ffa765" d="M280 160L207 198 280 351Z"/>
-<path fill="#ffdfae" d="M81 278L184 316 225 311 280 404 280 451 196 395 205 375 118 352 142 335Z"/>
-<path fill="#21132f" d="M122 230L225 268 259 340 183 305Z"/>
-<path fill="#94ffff" d="M166 264L221 283 240 311 200 293Z"/>
-<path fill="#c83b48" d="M150 337L222 346 230 361Z"/>
-</g>
-</defs>
-<circle cx="280" cy="266" r="219" fill="url(#moon)"/>
-<circle cx="280" cy="266" r="237" stroke="#cfb3ff" opacity=".55" fill="none"/>
-<circle cx="280" cy="266" r="253" fill="none" stroke="#ffcf93" stroke-width="3" stroke-dasharray="1 13"/><use href="#half"/><use href="#half" transform="translate(560 0) scale(-1 1)"/>
-<path fill="#21132f" d="M246 392L280 385 314 392 280 421Z"/>
-<path fill="#fff2ce" d="M280 185L294 219 280 261 266 219ZM52 354L57 375 74 380 57 385 52 406 47 385 30 380 47 375ZM485 390L489 406 504 410 489 414 485 430 481 414 466 410 481 406Z"/>
-<path fill="#fff3bb" d="M280 487l7 16 16 6-16 6-7 16-7-16-16-6 16-6zM120 7l4 11 11 4-11 4-4 11-4-11-11-4 11-4zM437 13l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+<h1>Choose your game</h1>
+<section aria-label="Game library">
+<article style="--accent:#ffab87">
+<img class="art" src="media/trailer.jpg" alt="">
+<div class="content"><h2>Dark Kitsune</h2><p>Collect fruit and race through ten levels solo or on a shared keyboard.</p>
+<nav aria-label="Dark Kitsune"><a href="https://azure-kitsune.github.io/Dark_Kitsune/">Play Dark Kitsune</a><a href="azure-kitsune.html">Game guide</a></nav></div>
+</article>
+<article>
+<img class="art" src="maps/pirate-village.jpg" alt="">
+<div class="content"><h2>Fisch</h2><p>Visit ten fishing spots, upgrade your boat and fill your fish collection.</p>
+<nav aria-label="Fisch"><a href="dark.html">Play Fisch</a><a href="fisch-local.html">Guide</a><a href="Fish-Unlocked.html">Fish atlas</a></nav></div>
+</article>
+<article style="--accent:#ffda78">
+<img class="art" src="tag-media/chase.jpg" alt="">
+<div class="content"><h2>TAG!</h2><p>Dodge obstacles and pass the tag before the clock runs out.</p>
+<nav aria-label="TAG!"><a href="Game1.html">Open TAG!</a><a href="https://b2026h2026.github.io/Game1/">Play online</a></nav></div>
+</article>
+<article style="--accent:#a3efbd">
+<img class="art" src="Ficsh/sea.png" alt="">
+<div class="content"><h2>Stillwater</h2><p>Cast a line, sell your catch and earn passage on the captain’s ship.</p>
+<nav aria-label="Stillwater"><a href="Stillwater.html">Play Stillwater</a><a href="Stillwater-intro.html">Game guide</a></nav></div>
+</article>
+<article style="--accent:#c4bbff">
+<img class="art" loading="lazy" src="fisch-media/moonlight.png" alt="">
+<div class="content"><h2>Ficsh Adventures</h2><p>Watch the trailer and explore the islands and rare catches in the online edition.</p>
+<nav aria-label="Ficsh Adventures"><a href="Fisch.html">Open adventures</a><a href="https://azure-kitsune.github.io/Casper-Its_ethan_1987-Brooks/">Play online</a></nav></div>
+</article>
+<article style="--accent:#ffae65">
+<svg class="art" viewBox="0 0 400 200" aria-hidden="true"><path fill="#25335e" d="M0 0h400v200H0z"/><path fill="#49599a" d="M0 0h115l90 100-90 100H0z"/><path fill="#ab504d" d="M400 0H285l-90 100 90 100h115z"/><text x="200" y="133" fill="white" font-size="98" font-weight="1000" font-style="italic" text-anchor="middle">1v1</text></svg>
+<div class="content"><h2>Rivals-Remove</h2><p>Coming soon. A one-on-one arena battle with shields and grenades.</p>
+<nav aria-label="Rivals-Remove"><a href="ryz.html">View preview</a></nav></div>
+</article>
 </section>
-<section class="chapter" id="trailer">
-<small>Gameplay trailer / 24 seconds</small>
-<h2>Starfire Kitsune</h2>
-<video style="aspect-ratio:9/10;max-width:560px" controls playsinline preload="metadata" poster="media/trailer.jpg" src="media/Dark-Kitsune-Trailer.mp4" aria-label="Dark Kitsune gameplay trailer"></video>
-<a href="#watch">Watch all ten levels</a>
-</section>
-<section id="guide">
-<article><small>01 / Move</small><h2>Pick your controls</h2><p>Use <kbd>WASD</kbd> or the arrow keys to move. Playing together? One player takes each set of keys on the same keyboard.</p></article>
-<article><small>02 / Collect</small><h2>Reach the target</h2><p>Run over fruit to score. You need 50 points for level one, 100 for level two and 50 more each time. Finish level ten with 500 points.</p></article>
-<article><small>03 / Survive</small><h2>Watch the thieves</h2><p>On Hacker and Impossible, two thieves race you to the fruit. Each new collision costs 10 of your 500 HP. Cut across their path after they pass.</p></article>
-</section>
-<section class="chapter" id="watch">
-<small>Solo / Easy / 2× speed</small>
-<h2>From level 1 to level 10</h2>
-<p>Watch an automated player guide Fox through all ten levels. Follow the score at the top and the level markers along the bottom.</p>
-<video controls playsinline preload="metadata" poster="media/poster.png" src="media/run.webm" aria-label="Silent gameplay recording of Fox completing all ten levels on Easy"></video>
-<div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
-<select id="chapters" aria-label="Jump to a level"><option value="">Jump to a level</option></select>
-<a download="Dark-Kitsune.webm" href="media/run.webm">Download gameplay video</a>
-</div>
-</section>
-<section class="chapter" id="difficulty">
-<small>Race settings</small>
-<h2>How fast can you finish?</h2>
-<p>Compare the six difficulties here, then choose one in the game. The clock covers all ten levels.</p>
-<div id="round">
-<div><label for="mode">Difficulty preview</label><select id="mode"></select></div>
-<strong id="clock"></strong><p id="tip" aria-live="polite"></p>
-</div>
-</section>
-<section class="chapter" id="fruit">
-<small>Field guide / 08 natural drops</small>
-<h2>Know your fruit</h2>
-<p>These are the base rewards before skin bonuses. Change the difficulty above to see how often each fruit appears without boosts.</p>
-<div class="grid" id="drops"></div>
-<p><b>Look for cyan and gold rings.</b> Tydzy clears the entire difficulty in one pickup. On Easy, its chance is one in 100,000 per spawn.</p>
-</section>
-<section class="chapter" id="skins">
-<small>Skin shop</small>
-<h2>Find your play style</h2>
-<p>Spend Kitsune Tokens on the character screen. Each player on a shared keyboard has a separate wallet and unlocks saved in this browser.</p>
-<div id="abilities"></div>
-</section>
-<footer><b>Ready for the grove?</b><a class="play" href="Dark_Kitsune/index.html">▶ &nbsp; Play Dark Kitsune</a><a href="#">Back to top ↑</a><a href="Stillwater-intro.html">Stillwater</a><a href="Fisch.html">Fisch adventures</a></footer>
+<h2>More from the club</h2>
+<nav aria-label="Other club pages" style="margin:20px 0 48px"><a href="bbh.html">Basketball drills</a><a href="Jerry.html">Jerry’s fishing idea</a></nav>
 </main>
-<script src="Dark_Kitsune/race.js"></script>
-<script src="Dark_Kitsune/fruits.js"></script>
-<script>
-const mode = document.querySelector('#mode')
-const chapters = document.querySelector('#chapters')
-const video = document.querySelector('#watch video')
-const levelFrames = [0,2,12,35,66,127,150,220,329,445]
-levelFrames.forEach((frame,i)=>chapters.add(new Option('Level '+(i+1),frame/20)))
-chapters.onchange = ()=>{
- if(!chapters.value)return
- video.currentTime = Number(chapters.value)
- video.play()
- chapters.selectedIndex = 0
-}
-for (const name of Object.keys(race.durations)) mode.add(new Option(name,name))
-const tips = {
- Easy:'Learn the arena without thieves. Try collecting ten Common fruit to clear the first level.',
- OK:'You have half the time of Easy. Aim for 30 seconds per level and save time on the early ones.',
- Extreme:'No thieves, but only 18 seconds per level on average. A single Legendary fruit covers the first target.',
- Hacker:'Two thieves compete with you. If one reaches a fruit first, turn toward the next cluster.',
- Impossible:'Thieves move at triple speed. Look for Tydzy, which appears more often here.',
- 'Nearly Impossible':'No thieves. You have just six seconds per level on average, so prioritize high-value fruit.'
-}
-function preview(){
- const name = mode.value
- document.querySelector('#clock').textContent = race.clock(race.durations[name])
- document.querySelector('#tip').textContent = tips[name]
- document.querySelector('#drops').innerHTML = fruitRules.odds(name).map((chance,i)=>{
-   const score = fruitRules.points[i]
-   return `<div class="fruit" style="--t:#${fruitRules.tints[i]}">
-   <img src="media/fruit${i}.png" alt="${fruitRules.tiers[i]} fruit" width="155" height="155">
-   <b>${fruitRules.tiers[i]}</b><div>${chance}% chance</div>
-   <div>${score===null?'Instant win':score+' pts'} · ${fruitRules.coins[i]} tokens</div></div>`
- }).join('')
-}
-mode.addEventListener('change',preview)
-preview()
-for(const [name,tip] of Object.entries({
- 'Dark Kitsune':'Grab high-value fruit even when you are close to leveling up. If you have 45 of 50 points and collect a 50-point fruit, you start level two with 40 points.',
- 'Azure Kitsune':'Chain nearby fruit to keep your speed boost active.',
- 'Rainbow Kitsune':'Alternate colors along your route to earn the bonus repeatedly.',
- 'Kitsune':'Pass between two nearby fruit to take advantage of the wider pickup range.',
- 'Fox':'Start with clusters of Common fruit. Each one earns eight points with this skin.'
-})){
- const row = document.createElement('details')
- row.open = name==='Dark Kitsune'
- row.innerHTML = `<summary>${name}</summary><p><span>${race.abilities[name]}</span></p><p>${tip}</p>`
- document.querySelector('#abilities').append(row)
-}
-</script>
+</body>
 </html>
