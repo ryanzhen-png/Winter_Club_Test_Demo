@@ -61,6 +61,15 @@ footer p{font:italic 25px Georgia;color:var(--gold)}
  section{padding:42px 0}
 }
 @media(prefers-reduced-motion:reduce){.swell{animation:none}figure img{transition:none}}
+ .watch{display:inline-block;padding:12px 14px;text-decoration:underline;text-underline-offset:4px}
+#gameplay{padding-bottom:0}
+video{width:100%;height:auto;display:block;background:#041f29;border-radius:18px;border:1px solid #ffffff38}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 16px;margin-top:24px}
+.gallery a{display:block;cursor:zoom-in}
+.gallery img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#041f29;border-radius:12px;margin-bottom:6px}
+.gallery a:hover img,.gallery a:focus-visible img{outline:2px solid var(--gold)}
+@media(max-width:800px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:490px){.gallery{grid-template-columns:1fr}.watch{padding:10px 6px}.button{padding:12px 15px}}
 </style>
 </head>
 <body id="top">
@@ -74,6 +83,7 @@ footer p{font:italic 25px Georgia;color:var(--gold)}
  <h1>Ficsh</h1>
  <p>Set sail for mysterious islands, rare fish and sunken treasure. Keep an eye on the horizon. Pirates sail these waters, too.</p>
  <a class="button" href="https://azure-kitsune.github.io/Casper-Its_ethan_1987-Brooks/">▶ Play Ficsh</a>
+ <a class="watch" href="#gameplay">Watch trailer ↓</a>
 </div>
 <svg class="landscape" viewBox="0 0 1440 720" preserveAspectRatio="none" role="img" aria-label="A sailboat crosses a golden sunset between palm-covered islands.">
 <defs>
@@ -112,6 +122,22 @@ footer p{font:italic 25px Georgia;color:var(--gold)}
 </svg>
 </header>
 <main>
+<section class="wrap" id="gameplay">
+ <small>Gameplay trailer · 24 seconds</small>
+ <h2>Ficsh in action</h2>
+ <video controls playsinline preload="none" width="1920" height="1080" poster="fisch-media/sunset-cay.png" aria-label="Ficsh trailer with music, an Aurora Trout catch, underwater exploration and a pirate battle">
+  <source src="fisch-media/trailer.mp4" type="video/mp4">
+  <a href="fisch-media/trailer.mp4">Open the gameplay trailer</a>
+ </video>
+ <div class="gallery">
+  <a href="fisch-media/sunset-cay.png"><img loading="lazy" src="fisch-media/sunset-cay.png" alt="Treasure and cannons on deck with a ship on the horizon">Sunrise near Sunset Cay</a>
+  <a href="fisch-media/deserted-island.png"><img loading="lazy" src="fisch-media/deserted-island.png" alt="Palm trees and a moonlit beach seen from the dock">Deserted Island</a>
+  <a href="fisch-media/wreck.png"><img loading="lazy" src="fisch-media/wreck.png" alt="Fish swimming above a broken ship and submerged crates">Diving at Frost Isle</a>
+  <a href="fisch-media/catches.png"><img loading="lazy" src="fisch-media/catches.png" alt="Collection entries for Kitsune Koi, Coelacanth and other rare catches">The fish collection</a>
+  <a href="fisch-media/market.png"><img loading="lazy" src="fisch-media/market.png" alt="Sale prices for Solar Dragon Carp, Aurora Trout and Porbeagle">The Fish Market</a>
+  <a href="fisch-media/moonlight.png"><img loading="lazy" src="fisch-media/moonlight.png" alt="A lantern-lit deck and a reward of 150 coins under the stars">After the raid</a>
+ </div>
+</section>
 <section class="wrap" id="fish">
  <small>Field guide &nbsp; / &nbsp; Rare finds</small>
  <h2>Over 160 fish to discover</h2>
