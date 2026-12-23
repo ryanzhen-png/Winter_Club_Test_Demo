@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BBH | Basketball Hub</title>
+  <style>
+    * { box-sizing: border-box }
+    :root { --orange: #ff682e; --paper: #fff6df }
+    body { margin: 0; background: #141413; color: var(--paper); font: 17px/1.55 Arial, sans-serif }
+    header, main { width: min(1120px, 88%); margin: auto }
+    header, nav, .brand { display: flex; align-items: center; gap: 24px }
+    header { justify-content: space-between; padding: 22px 0; border-bottom: 1px solid #46443e }
+    a { color: inherit; text-decoration: none; font-weight: bold }
+    nav { font-size: 14px }
+    nav a:hover, .accent { color: var(--orange) }
+    .brand { gap: 10px; font: italic 1000 32px Arial; letter-spacing: -2px }
+    .brand::before { content: ''; width: 28px; height: 24px; transform: skew(-18deg); background: repeating-linear-gradient(90deg,var(--orange) 0 7px,transparent 7px 10px) }
+    .hero { display: grid; grid-template-columns: 53% 47%; align-items: center; padding: 5vw 0 }
+    .label { font: bold 13px monospace; letter-spacing: 2px; text-transform: uppercase }
+    h1, h2 { font-family: Impact, 'Arial Black', sans-serif; text-transform: uppercase; margin: 0 }
+    h1 { font-size: clamp(56px, 9vw, 116px); line-height: .91; letter-spacing: -.045em; transform: skew(-6deg); margin: 24px 0 }
+    p { color: #c9c6bc; max-width: 410px }
+    .button { display: inline-block; background: var(--orange); color: #141413; padding: 14px 24px; margin-top: 10px; border-radius: 5px }
+    .button:hover { background: var(--paper) }
+    svg { width: 100%; display: block }
+    #drills { border-top: 2px solid var(--paper); padding: 30px 0 60px }
+    h2 { font-size: clamp(30px,4vw,46px); letter-spacing: -.03em }
+    .drills { display: grid; grid-template-columns: repeat(3,1fr); gap: 32px; margin-top: 24px }
+    article { border-top: 1px solid #46443e; padding-top: 20px }
+    h3 { margin: 10px 0 0; font-size: 23px }
+    article p { margin: 6px 0 }
+    @media (max-width: 720px) {
+      .hero, .drills { grid-template-columns: 1fr }
+      .hero { padding: 42px 0 24px }
+      h1 { font-size: 16vw }
+      svg { max-width: 390px; margin: 20px auto 0 }
+    }
+  </style>
+</head>
+<body id="home">
+  <header>
+    <a class="brand" href="#home">BBH</a>
+    <nav><a href="#home">Home</a><a href="#drills">Drills</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <div class="label accent">Basketball Hub</div>
+        <h1>Own the<br><span class="accent">court.</span></h1>
+        <p>Grab a ball and find a hoop. Work on your handles, footwork and shot in just 15 minutes.</p>
+        <a class="button" href="#drills">Start practicing &nbsp; ↓</a>
+      </div>
+      <svg viewBox="0 0 500 500" aria-hidden="true">
+        <defs>
+          <radialGradient id="leather" cx="32%" cy="24%" r="78%">
+            <stop stop-color="#ffb551"/>
+            <stop offset=".65" stop-color="#ff6626"/>
+            <stop offset="1" stop-color="#be3513"/>
+          </radialGradient>
+          <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse">
+            <circle cx="3" cy="3" r="1.6" opacity=".17"/>
+          </pattern>
+        </defs>
+        <g fill="none" stroke="#fff6df" stroke-width="2">
+          <circle cx="250" cy="250" r="241" stroke-dasharray="3 8"/>
+          <path d="M12 326L458 68M44 432L492 174"/>
+        </g>
+        <g transform="rotate(-28 250 250)">
+          <circle cx="250" cy="250" r="206" fill="url(#leather)"/>
+          <circle cx="250" cy="250" r="206" fill="url(#dots)"/>
+          <path d="M44 250H456 M250 44Q169 250 250 456 M107 102C228 159 228 341 107 398 M393 102C245 164 245 336 393 398" fill="none" stroke="#191715" stroke-width="11"/>
+        </g>
+        <path id="star" fill="#fff6df" d="M75 39Q79 82 117 82Q79 86 75 125Q71 86 33 82Q71 78 75 39"/>
+        <use href="#star" x="340" y="320"/>
+      </svg>
+    </section>
+    <section id="drills">
+      <h2>15-minute workout</h2>
+      <div class="drills">
+        <article>
+          <span class="label accent">01 / 5 min</span>
+          <h3>Low dribbles</h3>
+          <p>Keep the ball below your knees and your eyes up. Switch hands every 30 seconds.</p>
+        </article>
+        <article>
+          <span class="label accent">02 / 5 min</span>
+          <h3>Alternating layups</h3>
+          <p>Drive from each side of the hoop. Finish with your right hand on the right and your left hand on the left.</p>
+        </article>
+        <article>
+          <span class="label accent">03 / 5 min</span>
+          <h3>Free throws</h3>
+          <p>Use the same routine before each shot. Count how many you make out of ten and try to beat your score.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
