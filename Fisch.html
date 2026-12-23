@@ -31,8 +31,8 @@ section p{color:#c2dedb;max-width:690px}
 strong{color:var(--gold)}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:32px}
 figure{margin:0;background:linear-gradient(145deg,#16535c,#0a3a45);border:1px solid #ffffff24;border-radius:18px;padding:16px;text-align:center}
-figure svg{width:100%;display:block;overflow:hidden;border-radius:12px;transition:transform .35s}
-figure:hover svg{transform:translateY(-6px)}
+figure img{width:100%;aspect-ratio:398/288;object-fit:contain;display:block;border-radius:12px;transition:transform .35s}
+figure:hover img{transform:translateY(-6px)}
 figcaption{font:bold 21px Georgia;padding:12px 0}
 #islands{background:#ffedcb;color:var(--sea)}
 #islands small{color:#965022}
@@ -60,7 +60,7 @@ footer p{font:italic 25px Georgia;color:var(--gold)}
  .brand svg{display:none}
  section{padding:42px 0}
 }
-@media(prefers-reduced-motion:reduce){.swell{animation:none}figure svg{transition:none}}
+@media(prefers-reduced-motion:reduce){.swell{animation:none}figure img{transition:none}}
 </style>
 </head>
 <body id="top">
@@ -73,7 +73,7 @@ footer p{font:italic 25px Georgia;color:var(--gold)}
  <small>The ultimate fishing adventure</small>
  <h1>Ficsh</h1>
  <p>Set sail for mysterious islands, rare fish and sunken treasure. Keep an eye on the horizon. Pirates sail these waters, too.</p>
- <a class="button" href="#fish">Explore the catch &nbsp; ↓</a>
+ <a class="button" href="https://azure-kitsune.github.io/Casper-Its_ethan_1987-Brooks/">▶ Play Ficsh</a>
 </div>
 <svg class="landscape" viewBox="0 0 1440 720" preserveAspectRatio="none" role="img" aria-label="A sailboat crosses a golden sunset between palm-covered islands.">
 <defs>
@@ -118,27 +118,19 @@ footer p{font:italic 25px Georgia;color:var(--gold)}
  <p>Fill your collection from Common to Divine. Some creatures have just a <strong>0.01% chance</strong> of appearing. Look out for these four.</p>
  <div class="grid">
   <figure>
-   <svg viewBox="497 32 398 288" aria-hidden="true">
-    <image href="fisch-media/fish-collection.png" width="1386" height="1038"/>
-   </svg>
+   <img src="fisch-media/baiji.png" alt="">
    <figcaption>Baiji</figcaption>
   </figure>
   <figure>
-   <svg viewBox="39 32 398 288" aria-hidden="true">
-    <image href="fisch-media/fish-collection.png" width="1386" height="1038"/>
-   </svg>
+   <img src="fisch-media/aurora-crownfin.png" alt="">
    <figcaption>Aurora Crownfin</figcaption>
   </figure>
   <figure>
-   <svg viewBox="955 32 398 288" aria-hidden="true">
-    <image href="fisch-media/fish-collection.png" width="1386" height="1038"/>
-   </svg>
+   <img src="fisch-media/eclipse-angler.png" alt="">
    <figcaption>Eclipse Angler</figcaption>
   </figure>
   <figure>
-   <svg viewBox="39 546 398 288" aria-hidden="true">
-    <image href="fisch-media/fish-collection.png" width="1386" height="1038"/>
-   </svg>
+   <img src="fisch-media/kitsune-koi.png" alt="">
    <figcaption>Kitsune Koi</figcaption>
   </figure>
  </div>
