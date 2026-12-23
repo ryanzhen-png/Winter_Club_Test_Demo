@@ -31,7 +31,7 @@ section p{color:#c2dedb;max-width:690px}
 strong{color:var(--gold)}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:32px}
 figure{margin:0;background:linear-gradient(145deg,#16535c,#0a3a45);border:1px solid #ffffff24;border-radius:18px;padding:16px;text-align:center}
-figure svg{width:100%;display:block;transition:transform .35s}
+figure svg{width:100%;display:block;overflow:hidden;border-radius:12px;transition:transform .35s}
 figure:hover svg{transform:translateY(-6px)}
 figcaption{font:bold 21px Georgia;padding:12px 0}
 #islands{background:#ffedcb;color:var(--sea)}
@@ -117,31 +117,30 @@ footer p{font:italic 25px Georgia;color:var(--gold)}
  <h2>Over 160 fish to discover</h2>
  <p>Fill your collection from Common to Divine. Some creatures have just a <strong>0.01% chance</strong> of appearing. Look out for these four.</p>
  <div class="grid">
-  <figure><svg viewBox="0 0 220 130" aria-hidden="true">
-   <path fill="#80b7cf" d="M89 48Q94 21 124 19L117 48M160 68Q182 34 211 45L184 68L209 91Q183 94 160 68"/>
-   <path fill="#c8e4ed" d="M12 73L36 62Q58 14 169 64L183 68Q145 74 102 85Q54 93 38 76L12 78Z"/>
-   <path fill="#f3efe3" d="M36 70Q96 86 169 66Q70 108 36 70"/>
-   <path fill="#88bad1" d="M87 69L123 103Q92 103 78 72"/><circle cx="56" cy="60" r="4" fill="#092e39"/>
-  </svg><figcaption>Baiji</figcaption></figure>
-  <figure><svg viewBox="0 0 220 130" aria-hidden="true">
-   <path fill="#b29aff" d="M56 48L55 19L84 34L100 6L113 33L151 18L139 56M72 85L108 116L144 84"/>
-   <path fill="#55e5d1" d="M18 65Q68 1 162 59Q178 31 208 26L191 65L208 104Q178 99 162 71Q68 129 18 65"/>
-   <path fill="#1fa3b0" d="M53 51Q95 23 153 61L93 53L111 66Z"/>
-   <path fill="#e1ffb1" d="M67 75L142 67L86 85Z"/><circle cx="46" cy="58" r="5" fill="#152d47"/>
-  </svg><figcaption>Aurora Crownfin</figcaption></figure>
-  <figure><svg viewBox="0 0 220 130" aria-hidden="true">
-   <path d="M106 56Q87 -18 37 32" fill="none" stroke="#b79bee" stroke-width="4"/>
-   <circle cx="36" cy="33" r="10" fill="#ffe478"/>
-   <path fill="#8864b8" d="M131 70L198 37L187 77L199 111L134 87M79 93L130 124L126 91"/>
-   <path fill="#372e61" stroke="#ad90ea" stroke-width="3" d="M34 61Q90 10 170 77Q103 143 32 95L66 82Z"/>
-   <path fill="#fff3df" d="M39 64L54 73L49 84ZM53 92L64 80L65 89Z"/><circle cx="79" cy="63" r="8" fill="#ffb451"/>
-  </svg><figcaption>Eclipse Angler</figcaption></figure>
-  <figure><svg viewBox="0 0 220 130" aria-hidden="true">
-   <path fill="#ff9458" d="M64 50Q82 9 141 26L112 54M77 87Q95 116 139 110L116 81M146 65Q179 9 212 19L183 65L212 108Q169 110 146 65"/>
-   <path fill="#fff1cd" d="M17 65Q50 3 163 65Q50 127 17 65"/>
-   <path fill="#f66a42" d="M31 48Q52 31 69 37Q75 63 47 58ZM86 38L124 47Q96 70 107 88L76 94Q63 68 86 38M128 64L154 67L125 80Z"/>
-   <circle cx="42" cy="64" r="4" fill="#112b35"/>
-  </svg><figcaption>Kitsune Koi</figcaption></figure>
+  <figure>
+   <svg viewBox="497 32 398 288" aria-hidden="true">
+    <image href="fisch-media/fish-collection.png" width="1386" height="1038"/>
+   </svg>
+   <figcaption>Baiji</figcaption>
+  </figure>
+  <figure>
+   <svg viewBox="39 32 398 288" aria-hidden="true">
+    <image href="fisch-media/fish-collection.png" width="1386" height="1038"/>
+   </svg>
+   <figcaption>Aurora Crownfin</figcaption>
+  </figure>
+  <figure>
+   <svg viewBox="955 32 398 288" aria-hidden="true">
+    <image href="fisch-media/fish-collection.png" width="1386" height="1038"/>
+   </svg>
+   <figcaption>Eclipse Angler</figcaption>
+  </figure>
+  <figure>
+   <svg viewBox="39 546 398 288" aria-hidden="true">
+    <image href="fisch-media/fish-collection.png" width="1386" height="1038"/>
+   </svg>
+   <figcaption>Kitsune Koi</figcaption>
+  </figure>
  </div>
 </section>
 <section id="islands">
