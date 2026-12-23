@@ -61,7 +61,7 @@ kbd{border:1px solid #77658d;background:#291d3e;border-radius:5px;padding:2px 6p
 <h1>DARK<br><span>KITSUNE</span></h1>
 <p>Race through the grove, collect rare fruit and dodge thieves before time runs out. Take on ten levels solo or challenge a friend on one keyboard.</p>
 <a class="play" href="Dark_Kitsune/index.html">▶ &nbsp; Play Dark Kitsune</a>
-<a class="watch" href="#watch">Watch the run ↓</a>
+<a class="watch" href="#trailer">Watch trailer ↓</a>
 </div>
 <svg viewBox="0 0 560 540" role="img" aria-label="Angular orange fox mask against a violet moon">
 <defs>
@@ -83,6 +83,12 @@ kbd{border:1px solid #77658d;background:#291d3e;border-radius:5px;padding:2px 6p
 <path fill="#21132f" d="M246 392L280 385 314 392 280 421Z"/>
 <path fill="#fff2ce" d="M280 185L294 219 280 261 266 219ZM52 354L57 375 74 380 57 385 52 406 47 385 30 380 47 375ZM485 390L489 406 504 410 489 414 485 430 481 414 466 410 481 406Z"/>
 <path fill="#fff3bb" d="M280 487l7 16 16 6-16 6-7 16-7-16-16-6 16-6zM120 7l4 11 11 4-11 4-4 11-4-11-11-4 11-4zM437 13l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+</section>
+<section class="chapter" id="trailer">
+<small>Gameplay trailer / 24 seconds</small>
+<h2>Starfire Kitsune</h2>
+<video style="aspect-ratio:9/10;max-width:560px" controls playsinline preload="metadata" poster="media/trailer.jpg" src="media/Dark-Kitsune-Trailer.mp4" aria-label="Dark Kitsune gameplay trailer"></video>
+<a href="#watch">Watch all ten levels</a>
 </section>
 <section id="guide">
 <article><small>01 / Move</small><h2>Pick your controls</h2><p>Use <kbd>WASD</kbd> or the arrow keys to move. Playing together? One player takes each set of keys on the same keyboard.</p></article>
@@ -128,7 +134,7 @@ kbd{border:1px solid #77658d;background:#291d3e;border-radius:5px;padding:2px 6p
 <script>
 const mode = document.querySelector('#mode')
 const chapters = document.querySelector('#chapters')
-const video = document.querySelector('video')
+const video = document.querySelector('#watch video')
 const levelFrames = [0,2,12,35,66,127,150,220,329,445]
 levelFrames.forEach((frame,i)=>chapters.add(new Option('Level '+(i+1),frame/20)))
 chapters.onchange = ()=>{
