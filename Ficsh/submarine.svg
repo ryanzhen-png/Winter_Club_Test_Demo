@@ -1,0 +1,15 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 130" width="240" height="130">
+ <defs>
+  <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff0a8"/><stop offset=".32" stop-color="#ffbe22"/><stop offset=".76" stop-color="#c56c0b"/><stop offset="1" stop-color="#643908"/></linearGradient>
+  <radialGradient id="glass" cx=".3" cy=".25" r=".8"><stop stop-color="#b7fffa"/><stop offset=".37" stop-color="#36809d"/><stop offset="1" stop-color="#0a1c30"/></radialGradient>
+ </defs>
+ <g stroke="#112d3d" stroke-width="5" fill="url(#gold)" stroke-linejoin="round">
+  <path d="M117 42V13H139" fill="none" stroke="#94b4c6" stroke-width="9"/>
+  <path d="M83 61L94 33H143L151 60M57 70L25 43V106L58 88Z"/>
+  <rect x="11" y="57" width="10" height="41" rx="5" fill="#9eb6bf"/>
+  <path d="M34 77Q60 43 126 45H169A36 36 0 0 1 169 117H126Q60 113 34 77Z"/>
+  <path d="M172 49Q226 51 226 81T172 112Z" fill="url(#glass)"/>
+  <circle cx="99" cy="80" r="16" fill="url(#glass)"/><circle cx="145" cy="80" r="16" fill="url(#glass)"/>
+  <path d="M76 112L67 122H185L176 115" fill="#557282"/>
+ </g>
+</svg>
