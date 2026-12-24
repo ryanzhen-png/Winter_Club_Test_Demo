@@ -1,0 +1,148 @@
+﻿<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galaxy Rescue · Gameplay Showcase</title>
+<style>
+*{box-sizing:border-box}
+:root{--orange:#ff692e;--line:#303142;color-scheme:dark}
+body{margin:0;background:#070812;color:#fafaff;font:16px Arial,sans-serif}
+#sky{position:absolute;width:100%;height:780px;top:0;z-index:-1;mask-image:linear-gradient(black 60%,transparent)}
+main,nav{width:min(89%,1320px);margin:auto}
+header{border-bottom:1px solid #ffffff19;background:#07081299}
+nav,.brand,.row,button,.controls{display:flex;align-items:center}
+nav,.row{justify-content:space-between}
+nav{height:82px}
+.brand{font:italic 1000 21px Arial;letter-spacing:-1px;gap:11px;color:white;text-decoration:none;-webkit-text-stroke:.6px}
+.brand span{color:var(--orange)}
+svg{width:21px;height:21px;fill:currentColor;flex:none}
+.brand svg{width:44px;height:44px;color:var(--orange)}
+button,a{cursor:pointer;color:inherit}
+button{background:none;border:0;padding:0;font:inherit}
+.links{display:flex;gap:36px;font-weight:600;font-size:14px;color:#c3c3d1}
+.links a{text-decoration:none}
+.links a:hover,button:hover{color:var(--orange)}
+.hero{display:grid;grid-template-columns:39% 57%;justify-content:space-between;align-items:center;padding:clamp(58px,6vw,96px) 0}
+small,time,.counter{font:bold 12px Consolas,monospace;letter-spacing:1.6px;text-transform:uppercase}
+small{color:#ff8853;display:flex;align-items:center;gap:12px}
+small:before,h2:before{content:"";width:27px;height:14px;background:repeating-linear-gradient(90deg,var(--orange) 0 6px,transparent 6px 10px);transform:skew(-22deg)}
+h1,h2{font-family:"Arial Black",Arial,sans-serif;font-weight:1000;font-style:italic;margin:0}
+h1{font-size:min(7.55vw,112px);line-height:.88;letter-spacing:-.065em;margin:24px 0 22px;transform:scaleX(.96);transform-origin:left;-webkit-text-stroke:.025em}
+h1 span{display:block;color:var(--orange);text-shadow:0 6px #6d291e}
+p{color:#b9bacb;line-height:1.6;max-width:365px;margin:0 0 28px;font-size:17px}
+#watch{background:var(--orange);color:#100c10;border-radius:7px;padding:17px 24px;gap:10px;font-weight:800;box-shadow:0 5px 30px #ff542322}
+#watch:hover{background:#ff915d}
+.player{position:relative;overflow:hidden;border-radius:16px;border:1px solid #51516b;background:#03040b;box-shadow:0 25px 80px #0009,0 0 90px #4844bd22;aspect-ratio:1.67}
+video,canvas.shot{width:100%;height:100%;object-fit:cover;display:block}
+.player:fullscreen{aspect-ratio:auto;border:none;border-radius:0}
+.player:fullscreen video{object-fit:contain}
+#big,.badge,.controls{position:absolute}
+#big{top:50%;left:50%;transform:translate(-50%,-50%);width:72px;height:72px;background:#ff6529;color:white;border-radius:50%;justify-content:center;box-shadow:0 0 0 8px #ffffff20,0 0 42px #ff692e66}
+#big svg{width:36px;height:36px}
+#big:hover{background:#ff8854}
+.playing #big{display:none}
+.badge{top:18px;left:18px;display:flex;align-items:center;gap:9px;background:#070812dc;padding:9px 12px;border-radius:5px;font:bold 11px monospace;letter-spacing:1.4px}
+.badge:before{content:"";background:var(--orange);width:7px;height:7px;border-radius:50%}
+.controls{bottom:0;width:100%;gap:15px;padding:50px 20px 17px;background:linear-gradient(transparent,#050612fa)}
+.controls button{min-height:30px}
+input{min-width:0;flex:1;accent-color:var(--orange);cursor:pointer;height:5px}
+time{letter-spacing:0;white-space:nowrap}
+h2{font-size:clamp(20px,2vw,32px);letter-spacing:-1px;display:flex;align-items:center;gap:15px}
+h2:before{height:22px;width:7px}
+.counter{color:#9696ae}
+#highlights{border-top:1px solid var(--line);padding:34px 0 70px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:24px}
+.grid button{display:block;text-align:left;font-size:18px;font-weight:bold}
+.thumb{display:block;aspect-ratio:1.95;position:relative;overflow:hidden;border-radius:10px;border:1px solid var(--line);margin-bottom:15px;background:#101124}
+.grid button:hover .thumb{border-color:var(--orange)}
+.thumb time{position:absolute;bottom:12px;right:12px;background:#080910dc;color:white;padding:6px 9px;border-radius:4px}
+.thumb svg{position:absolute;bottom:12px;left:12px;width:32px;height:32px;border-radius:50%;background:#09091acc;padding:5px}
+@media(max-width:850px){.hero{display:block;padding:40px 0}.player{margin-top:34px}h1{font-size:clamp(54px,15vw,98px)}p{max-width:520px}.grid{grid-template-columns:1fr}.links{gap:12px;font-size:12px}.links a:first-child{display:none}.brand{font-size:17px}.brand svg{width:34px}nav{height:65px}.controls{gap:7px;padding:30px 10px 6px}#big{width:48px;height:48px}.badge{top:10px;left:10px;font-size:9px}.counter{font-size:10px}}
+</style>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<path id="play" d="M6 3v18l15-9z"/>
+<path id="pause" d="M5 3h5v18H5zm9 0h5v18h-5z"/>
+<path id="sound" d="M2 9h4l6-5v16l-6-5H2zm13-2q6 5 0 10l-1-2q4-3 0-6zm3-4q10 9 0 18l-1-2q8-7 0-14z"/>
+<path id="mute" d="M2 9h4l6-5v16l-6-5H2zm13 0 2-2 2 3 2-3 2 2-3 3 3 3-2 2-2-3-2 3-2-2 3-3z"/>
+</defs></svg>
+<canvas id="sky" aria-hidden="true"></canvas>
+<header><nav><a class="brand" href="#overview"><svg viewBox="0 0 44 44"><path d="M22 1 29 19 43 11 38 29 29 35 32 24 22 31 12 24 15 35 6 29 1 11 15 19Z"/><path fill="white" d="m22 13 4 9-4 4-4-4zm-4 18 4 3 4-3-4 12z"/></svg><div>GALAXY <span>RESCUE</span></div></a><div class="links"><a href="#overview">Overview</a><a href="#highlights">Highlights</a></div></nav></header>
+<main>
+<section class="hero" id="overview">
+<div><small>Arcade space shooter</small>
+<h1>GALAXY <span>RESCUE</span></h1>
+<p>Dodge enemy fire, grab health boosts, and blast through the swarms of Ember Reach.</p>
+<button id="watch"><svg viewBox="0 0 24 24"><use href="#play"/></svg>Watch trailer</button></div>
+<div class="player" id="player">
+<video playsinline preload="auto" src="Galaxy-Rescue-Trailer-Titles.mp4" aria-label="Galaxy Rescue trailer"></video>
+<div class="badge">TRAILER</div>
+<button id="big" aria-label="Play video"><svg viewBox="0 0 24 24"><use href="#play"/></svg></button>
+<div class="controls">
+<button id="toggle" aria-label="Play"><svg viewBox="0 0 24 24"><use href="#play"/></svg></button>
+<input type="range" aria-label="Seek" min="0" max="15" step=".01" value="0">
+<time>0:00 / 0:15</time>
+<button id="volume" aria-label="Mute"><svg viewBox="0 0 24 24"><use href="#sound"/></svg></button>
+<button id="full" aria-label="Toggle fullscreen"><svg viewBox="0 0 24 24"><path d="M3 3h7v2H5v5H3zm11 0h7v7h-2V5h-5zM3 14h2v5h5v2H3zm16 0h2v7h-7v-2h5z"/></svg></button>
+</div></div></section>
+<section id="highlights"><div class="row"><h2>GAMEPLAY HIGHLIGHTS</h2><span class="counter">03 CLIPS</span></div><div class="grid"></div></section>
+</main>
+<script>
+const $=s=>document.querySelector(s), v=$('video'), panel=$('#player'), seek=$('input')
+const sky=$('#sky'),ctx=sky.getContext('2d')
+sky.width=1800;sky.height=780
+for(const [x,y,color] of [[1200,320,'#282358'],[500,470,'#33162c'],[1650,100,'#10203c']]){
+ const g=ctx.createRadialGradient(x,y,0,x,y,580)
+ g.addColorStop(0,color);g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.fillRect(0,0,1800,780)
+}
+for(let i=0;i<1400;i++){
+ let x=Math.random()*1800,y=Math.random()*780,r=Math.random()**5*1.6+.45
+ ctx.fillStyle=i%6?'white':'#ffad85';ctx.globalAlpha=Math.random()*.68
+ ctx.fillRect(x,y,r,r)
+ if(i%60===0){ctx.fillRect(x-4,y,9,1);ctx.fillRect(x,y-4,1,9)}
+}
+const trailer=v.src, gameplay=new URL('Recording 2026-12-23 133102.mp4',document.baseURI).href
+const stamp=t=>'0:'+String(Math.floor(t)).padStart(2,'0')
+function playAt(t,source=v.src){
+ if(v.src!==source){
+  v.src=source
+  $('.badge').textContent=source===trailer?'TRAILER':'GAMEPLAY'
+  v.setAttribute('aria-label','Galaxy Rescue '+$('.badge').textContent.toLowerCase())
+ }
+ if(t!==undefined)v.currentTime=t
+ v.play().catch(error=>{if(error.name==="AbortError")return;v.controls=true;$('.controls').style.display='none'})
+}
+function toggle(){if(v.paused)playAt();else v.pause()}
+function icon(id,name,label){
+ $(id+' use').setAttribute('href','#'+name);$(id).setAttribute('aria-label',label)
+}
+v.onplay=v.onpause=()=>{
+ panel.classList.toggle('playing',!v.paused)
+ icon('#toggle',v.paused?'play':'pause',v.paused?'Play':'Pause')
+}
+v.onclick=$('#toggle').onclick=$('#big').onclick=toggle
+$('#watch').onclick=()=>{playAt(0,trailer);panel.scrollIntoView({block:'center',behavior:'smooth'})}
+$('#volume').onclick=()=>{v.muted=!v.muted;icon('#volume',v.muted?'mute':'sound',v.muted?'Unmute':'Mute')}
+$('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():panel.requestFullscreen?panel.requestFullscreen():v.webkitEnterFullscreen()
+v.ontimeupdate=()=>{if(Number.isFinite(v.duration)){seek.value=v.currentTime;$('.controls time').textContent=stamp(v.currentTime)+' / '+stamp(v.duration)}}
+v.onloadedmetadata=()=>{seek.max=v.duration;v.ontimeupdate()}
+seek.oninput=()=>{v.currentTime=Number(seek.value)}
+const preview=document.createElement('video')
+preview.muted=true;preview.preload='auto'
+const clips=[[3.4,'First wave'],[6.7,'Health pickup'],[20,'Crossfire']]
+const shots=clips.map(([t,title])=>{
+ const b=document.createElement('button')
+ b.innerHTML='<span class="thumb"><canvas class="shot" width="800" height="410"></canvas><svg viewBox="0 0 24 24"><use href="#play"/></svg><time>'+stamp(t)+'</time></span>'+title
+ b.onclick=()=>{playAt(t,gameplay);panel.scrollIntoView({block:'center',behavior:'smooth'})}
+ $('.grid').append(b)
+ return b.querySelector('canvas')
+})
+let frame=0
+preview.onloadedmetadata=()=>preview.currentTime=clips[0][0]
+preview.onseeked=()=>{
+ const h=preview.videoWidth*410/800
+ shots[frame].getContext('2d').drawImage(preview,0,(preview.videoHeight-h)/2,preview.videoWidth,h,0,0,800,410)
+ if(++frame<clips.length)preview.currentTime=clips[frame][0]
+}
+preview.src=gameplay
+</script>
+</html>
