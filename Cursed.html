@@ -3,9 +3,91 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cursed</title>
+  <meta name="description" content="Enter the unknown in Cursed.">
+  <meta name="theme-color" content="#08110f">
+  <title>Cursed | Enter the Unknown</title>
+  <style>
+    *{box-sizing:border-box}
+    :root{color-scheme:dark;--ink:#f4f2e9;--muted:#c1c9c1;--green:#b8f27b}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:#08110f;color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+    a{color:inherit;text-decoration:none}
+    a:focus-visible{outline:3px solid var(--green);outline-offset:5px}
+    .wrap{width:min(1120px,88%);margin:auto}
+    header{position:relative;isolation:isolate;min-height:min(820px,100svh);overflow:hidden;background:#101c1b}
+    header::before{position:absolute;inset:0;z-index:-2;content:"";background:linear-gradient(90deg,#07100fe8 0%,#07100fa8 50%,#07100f26 100%),linear-gradient(0deg,#08110f 0%,transparent 38%),url("maps/cursed-ship.jpg") center 48%/cover}
+    header::after{position:absolute;inset:0;z-index:-1;content:"";background:radial-gradient(ellipse at 72% 34%,#b8f27b20,transparent 34%)}
+    nav{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff2b}
+    .brand{font-size:19px;font-weight:950;letter-spacing:.16em}
+    .brand span{color:var(--green)}
+    .nav-link{font-size:14px;color:#e0e5dd}
+    .hero{display:flex;min-height:calc(min(820px,100svh) - 82px);align-items:center;padding:70px 0 110px}
+    .hero-copy{max-width:640px}
+    .eyebrow{color:var(--green);font-size:12px;font-weight:850;letter-spacing:.22em;text-transform:uppercase}
+    h1{margin:18px 0 12px;font-size:clamp(76px,13vw,154px);line-height:.86;letter-spacing:-.085em}
+    .tagline{margin:0;font:italic clamp(23px,3vw,34px)/1.25 Georgia,serif;color:#e5e9dd}
+    .summary{max-width:500px;margin:24px 0 30px;color:var(--muted);font-size:17px}
+    .actions{display:flex;align-items:center;flex-wrap:wrap;gap:22px}
+    .play{display:inline-flex;align-items:center;gap:11px;padding:14px 24px;border-radius:5px;background:var(--green);color:#10180d;font-weight:900;transition:background .2s,transform .2s}
+    .play:hover{background:#d0ffa0;transform:translateY(-2px)}
+    .play span{font-size:13px}
+    .scroll-link{font-size:14px;font-weight:700;color:#e0e5dd}
+    main{padding:76px 0 84px}
+    .story{display:grid;grid-template-columns:1fr minmax(240px,.8fr);gap:48px;align-items:center}
+    h2{margin:12px 0 14px;font-size:clamp(32px,5vw,54px);line-height:1;letter-spacing:-.055em}
+    .story p{max-width:600px;margin:0;color:var(--muted)}
+    .quote{padding:25px 28px;border-left:2px solid var(--green);background:linear-gradient(110deg,#ffffff0b,transparent);font:italic 22px/1.45 Georgia,serif;color:#e3e9dc}
+    footer{border-top:1px solid #ffffff20;padding:30px 0;color:#aeb9b1;font-size:14px}
+    .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+    footer .play{padding:11px 17px;font-size:14px}
+    @media(max-width:650px){
+      header{min-height:740px}
+      header::before{background:linear-gradient(90deg,#07100fd9,#07100f5c),linear-gradient(0deg,#08110f 0%,transparent 55%),url("maps/cursed-ship.jpg") 57% center/cover}
+      .hero{min-height:658px;padding:70px 0 105px}
+      .summary{font-size:16px}
+      .story{grid-template-columns:1fr;gap:26px}
+      main{padding:58px 0}
+      .quote{font-size:20px}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.play{transition:none}.play:hover{transform:none}}
+  </style>
 </head>
 <body>
-  <!-- Add the GitHub Pages game link here. -->
+  <header id="top">
+    <div class="wrap">
+      <nav aria-label="Main navigation">
+        <a class="brand" href="#top">CURSED<span>.</span></a>
+        <a class="nav-link" href="index.html">Winter Club &nbsp;↗</a>
+      </nav>
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow">The darkness is calling</div>
+          <h1>CURSED</h1>
+          <p class="tagline">Enter the unknown.</p>
+          <p class="summary">Step into a world shrouded in mystery. The journey begins when you press play.</p>
+          <div class="actions">
+            <a class="play" href="https://cautiontapefz.github.io/Secondone/"><span aria-hidden="true">▶</span> Play Cursed</a>
+            <a class="scroll-link" href="#about">Discover more ↓</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" id="about">
+    <section class="story" aria-labelledby="story-title">
+      <div>
+        <div class="eyebrow">Beyond the veil</div>
+        <h2 id="story-title">Some places should stay lost.</h2>
+        <p>Follow the call into the unknown. Cursed is waiting on the other side.</p>
+      </div>
+      <div class="quote">“The further you go, the harder it is to turn back.”</div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <span>Ready to face the unknown?</span>
+      <a class="play" href="https://cautiontapefz.github.io/Secondone/"><span aria-hidden="true">▶</span> Play Cursed</a>
+    </div>
+  </footer>
 </body>
 </html>
