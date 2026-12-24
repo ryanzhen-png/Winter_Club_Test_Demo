@@ -25,6 +25,7 @@ function onFoot(active){
  castView=null
  walker=active?{x:.5,y:.73,steps:0,angle:0,pitch:s.place===cursedShip ? .26:0}:null
  keys.clear()
+ $("chartKey").hidden=$("searchSand").hidden=true
  $("services").hidden=!active
  $("troll").hidden=active
  $("port").textContent=active?"F · Board":"F · Exit"
@@ -132,6 +133,7 @@ window.addEventListener("keydown",e=>{
  if(shipDefense.player||panel.hidden||document.querySelector("dialog[open]")||mode==="dive")return
  const k=keyName(e)
  if(!ocean.hidden&&["w","a","s","d"].includes(k)){e.preventDefault();keys.add(k);return}
+ if(k==="e"&&!mode&&walker&&!ocean.hidden&&s.place!==cursedShip){if(!e.repeat)islandHunt.search();return}
  if(!["q","e","z"," ","f","b","escape"].includes(k))return
  if(k===" "&&ocean.hidden&&e.target.tagName==="BUTTON")return
  e.preventDefault()
@@ -515,6 +517,7 @@ function walk(now,dt){
  finishLight(light)
  if(!rendered)drawRod(now)
  else if(lifting)liftFish(now,world3D.tip.x,world3D.tip.y)
+ islandHunt.paint(now,p,horizon,f,eye)
  const dx=45-p.x*90,dy=43.8-p.y*60
  const diff=Math.atan2(dx,-dy)-p.angle
  const angle=Math.atan2(Math.sin(diff),Math.cos(diff))
