@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TAG! – The Ultimate Chase | Game Guide</title>
+<style>
+*{box-sizing:border-box}
+ :root{--ink:#23213e;--yellow:#ffdc54;--red:#ff604a;--paper:#fffdf2}
+body{margin:0;background:radial-gradient(#e5dbb9 1.2px,transparent 1.4px) 0 0/17px 17px #fff6db;color:var(--ink);font:600 17px/1.5 system-ui,sans-serif;text-align:center}
+nav,main,footer{width:min(1080px,92%);margin:auto}
+nav,nav div,h1,.colors{display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,32px)}
+nav{justify-content:space-between;padding:16px 0;font-size:clamp(13px,3vw,17px)}
+a{color:inherit;text-decoration:none;font-weight:850}
+a:hover{text-decoration:underline}
+.logo,.button,article{background:var(--paper);border:3px solid var(--ink);border-radius:15px;box-shadow:0 5px var(--ink)}
+.logo{background:var(--yellow);padding:4px 12px}
+h1,h2,h3{font-weight:950;line-height:1.12;margin:0}
+h1{font:1000 clamp(72px,14vw,144px)/1.1 'Arial Black',system-ui,sans-serif;color:var(--red);-webkit-text-stroke:.022em var(--ink);text-shadow:0 .035em var(--paper),0 .075em var(--ink);margin:28px auto 16px}
+h1 svg{width:.62em;transform:rotate(-12deg)}
+h1 svg:last-child{transform:rotate(12deg) scaleX(-1)}
+.subtitle{font-size:24px;font-weight:900}
+p{margin:8px auto;max-width:760px}
+.button{display:inline-block;background:var(--yellow);padding:12px 46px;font-size:21px;margin:14px 0}
+.button:hover{background:var(--red);text-decoration:none}
+section,footer{padding:36px 0}
+.label{font-weight:850;text-transform:uppercase;letter-spacing:2px;font-size:14px}
+h2{font-size:clamp(28px,4vw,40px);letter-spacing:-1px;margin:8px 0 22px}
+.grid,dl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+article{padding:22px 16px}
+article b{display:inline-block;background:var(--yellow);border:2px solid;border-radius:50%;padding:6px;width:42px;margin-bottom:12px}
+figure{position:relative;margin:0;border:3px solid;border-radius:16px;overflow:hidden}
+figure svg{display:block;width:100%}
+figcaption{position:absolute;bottom:0;width:100%;color:white;font-size:21px;font-weight:950;text-shadow:0 2px 2px black;background:linear-gradient(transparent,#15132eca);padding:22px 0 8px}
+dl{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+dl div{background:#ffe27c;padding:16px 10px;border:2px solid;border-radius:14px}
+dt{font-weight:900;font-size:18px}
+dd{margin:8px 0 0;font-size:15px}
+.colors{gap:9px;margin-top:20px}
+.colors span{width:min(8vw,36px);aspect-ratio:1;background:var(--color);border:2px solid;border-radius:50%}
+@media(max-width:720px){.grid{grid-template-columns:1fr}section{padding:25px 0}figure{width:min(100%,420px);margin:auto}}
+dt img{display:block;margin:0 auto 6px;image-rendering:pixelated}
+.gameplay{width:min(820px,100%);margin:28px auto 0}
+video{display:block;width:100%;height:auto;border:3px solid var(--ink);border-radius:16px;box-shadow:0 5px var(--ink)}
+</style>
+</head>
+<body id="top">
+<nav aria-label="Game guide">
+  <a class="logo" href="#top">TAG!</a>
+  <div><a href="#rules">How to play</a><a href="#modes">Modes</a><a href="#maps">Maps</a><a href="#fruit">Fruit</a></div>
+</nav>
+<header>
+  <div class="intro">
+    <h1>
+      <svg viewBox="0 0 14 15" aria-hidden="true"><g id="player" stroke="none">
+        <path fill="#23213e" d="M3 0h8v1h1v7h2v4h-2v1h1v2H8v-3H6v3H1v-2h1v-1H0V8h2V1h1Z"/>
+        <path fill="currentColor" d="M3 1h8v3H3Zm0 7h8v3H3ZM1 9h1v1H1Zm11 0h1v1h-1ZM2 13h3v1H2Zm7 0h3v1H9Z"/>
+        <path fill="white" d="M5 5h2v2H5Zm3 0h2v2H8Z"/><path fill="#ffffff80" d="M3 1h3v1H4v1H3Z"/>
+      </g></svg>
+      TAG!
+      <svg viewBox="0 0 14 15" aria-hidden="true" style="color:#4384ff"><use href="#player"/></svg>
+    </h1>
+    <div class="subtitle">The Ultimate Chase</div>
+    <p>Run, dodge, chase, and survive!</p>
+    <a class="button" href="https://b2026h2026.github.io/Game1/">▶ Play TAG!</a>
+  </div>
+</header>
+<main>
+  <div class="gameplay">
+    <video controls playsinline preload="metadata" width="1920" height="1080"
+           poster="tag-media/chase.jpg" aria-label="TAG! trailer with arcade music. Red chases blue through Red Rock Desert, then blue becomes IT.">
+      <source src="tag-media/trailer.mp4" type="video/mp4">
+      <a href="tag-media/trailer.mp4">Watch gameplay</a>
+    </video>
+  </div>
+  <section id="rules">
+    <div class="label">01 / How to play</div>
+    <h2>60 seconds. One player is IT.</h2>
+    <div class="grid">
+      <article><b>01</b><h3>Spot the arrows</h3><p>Each round starts with a randomly chosen player as <strong>IT</strong>. Look for two arrows above their head.</p></article>
+      <article><b>02</b><h3>Pass the tag</h3><p>If you’re IT, touch another player to make them IT. Otherwise, dodge obstacles and stay out of reach!</p></article>
+      <article><b>03</b><h3>Beat the clock</h3><p>At zero, whoever is IT is out. Play another 60-second round until only one player remains.</p></article>
+    </div>
+  </section>
+  <section id="modes">
+    <div class="label">02 / Game modes</div>
+    <h2>Who’s chasing you?</h2>
+    <div class="grid">
+      <article><h3>Local multiplayer</h3><p>Share one keyboard and compete with friends in a fast-paced 2D chase.</p></article>
+      <article><h3>Solo vs. bots</h3><p>Take on computer opponents at Easy, Medium, or Hard difficulty.</p></article>
+      <article><h3>Local + bots</h3><p>Mix friends and bots for a match with up to four players.</p></article>
+    </div>
+  </section>
+  <section id="maps">
+    <div class="label">03 / Maps</div>
+    <h2>Pick your playground</h2>
+    <div class="grid">
+      <figure>
+        <svg viewBox="0 0 180 100" aria-hidden="true">
+          <defs>
+            <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#753ab0"/><stop offset=".74" stop-color="#ff8191"/></linearGradient>
+            <path id="palm" d="M0 0h5v42H0ZM-18 3v-6h7v-4h8v4h10v-5h8v5h7v6h-9v4h-6v-4h-9v5h-8V3Z"/>
+          </defs>
+          <path fill="url(#sky)" d="M0 0h180v100H0Z"/>
+          <circle cx="90" cy="46" r="33" fill="#ffe07b"/>
+          <path stroke="#ff8987" stroke-width="3" d="M57 49h66M58 56h64M61 63h58M66 70h48"/>
+          <path fill="#615393" d="M0 74h180v26H0Z"/>
+          <g fill="#39234f"><use href="#palm" x="30" y="35"/><use href="#palm" x="145" y="39"/></g>
+        </svg>
+        <figcaption>Miami Sunset</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 180 100" aria-hidden="true">
+          <path fill="#ffb177" d="M0 0h180v100H0Z"/>
+          <circle fill="#fff5b0" cx="135" cy="22" r="14"/>
+          <path fill="#eb934e" d="M0 36L30 12L74 50L110 22L155 54L180 31V80H0Z"/>
+          <path fill="#ffc475" d="M0 65h180v35H0Z"/>
+          <path id="cactus" fill="#52854a" d="M25 72V58h-8V45h5v9h3V32h8v18h4V39h5v16h-9v17Z"/>
+          <use href="#cactus" x="110" y="7"/>
+        </svg>
+        <figcaption>Red Rock Desert</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 180 100" aria-hidden="true">
+          <path fill="#6edfff" d="M0 0h180v100H0Z"/>
+          <circle fill="#fff6ad" cx="130" cy="22" r="14"/>
+          <path fill="white" d="M10 22h8v-6h13v6h8v5H10ZM67 16h8v-6h13v6h8v5H67Z"/>
+          <path fill="#12bbd7" d="M0 48h180v52H0Z"/>
+          <path fill="#ffe18e" d="M0 69h180v31H0Z"/>
+          <g fill="#218954"><use href="#palm" x="30" y="36"/><use href="#palm" x="148" y="40"/></g>
+          <path stroke="#ae6031" stroke-width="5" d="M32 44v34M150 48v34"/>
+        </svg>
+        <figcaption>Palm Cove Beach</figcaption>
+      </figure>
+    </div>
+    <p>Explore more maps in the game, try the Plain Arena, or let Random Map choose for you.</p>
+  </section>
+  <section id="fruit">
+    <div class="label">04 / Fruit power-ups</div>
+    <h2>Grab a boost</h2>
+    <p>Fruit appears with <strong>50, 30, and 10 seconds</strong> left on the clock. You have five seconds to grab it before it disappears.</p>
+    <dl>
+      <div><dt><img src="tag-media/apple.png" width="48" height="48" alt="">Apple</dt><dd>Grow 50% larger for five seconds.</dd></div>
+      <div><dt><img src="tag-media/banana.png" width="48" height="48" alt="">Banana</dt><dd>Run 50% faster for five seconds.</dd></div>
+      <div><dt><img src="tag-media/cherries.png" width="48" height="48" alt="">Cherries</dt><dd>For ten seconds, you’re invisible whenever you stand still.</dd></div>
+      <div><dt><img src="tag-media/watermelon.png" width="48" height="48" alt="">Watermelon</dt><dd>Become immune to tags for five seconds.</dd></div>
+      <div><dt><img src="tag-media/pineapple.png" width="48" height="48" alt="">Pineapple</dt><dd>Instantly tag the nearest eligible opponent.</dd></div>
+    </dl>
+  </section>
+  <section>
+    <div class="label">05 / Customization</div>
+    <h2>Make the match yours</h2>
+    <p>Choose from eight character colors, set the bot difficulty, and pick which fruits can appear or turn them all off. Watch your pixel runner spring into action and listen for sound effects as the countdown begins.</p>
+    <div class="colors" aria-hidden="true">
+      <span style="--color:#ff514b"></span><span style="--color:#ff902b"></span>
+      <span style="--color:#ffdd36"></span><span style="--color:#34cb85"></span>
+      <span style="--color:#22ddeb"></span><span style="--color:#4384ff"></span>
+      <span style="--color:#bf67ff"></span><span style="--color:#ff70b5"></span>
+    </div>
+  </section>
+</main>
+<footer><h2>Can you be the last player standing?</h2><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

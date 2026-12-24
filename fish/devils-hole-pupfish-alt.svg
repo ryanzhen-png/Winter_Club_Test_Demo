@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="270" viewBox="0 0 540 270">
+ <defs>
+  <linearGradient id="body" x2="0" y2="1">
+   <stop stop-color="#071c42"/><stop offset=".25" stop-color="#085baa"/><stop offset=".53" stop-color="#31a9ed"/><stop offset=".8" stop-color="#83c8ea"/><stop offset="1" stop-color="#d2e4ec"/>
+  </linearGradient>
+  <pattern id="scales" width="18" height="12" patternUnits="userSpaceOnUse">
+   <path d="M0 0Q9 13 18 0M-9 6Q0 19 9 6Q18 19 27 6" stroke="#01294a" opacity=".34" fill="none"/>
+  </pattern>
+  <path id="shape" d="M23 131Q46 80 137 62C252 37 311 99 414 104L415 160C315 161 255 225 132 207Q56 200 28 151L49 141Z"/>
+ </defs>
+ <g stroke="#112d57" stroke-width="5" fill="#2b81b6">
+  <path d="M230 75Q255 12 315 22L368 96ZM280 176Q329 242 373 215L344 158Z"/>
+  <path d="M398 111L486 71Q541 125 492 198L397 156Z" stroke-width="10"/>
+ </g>
+ <path d="M409 125L488 83M411 128L509 107M410 132H514M409 139L510 157M409 144L490 186M268 77L289 27M289 78L312 31M309 85L329 53" stroke="#8cdaff" opacity=".65" stroke-width="3"/>
+ <use href="#shape" fill="url(#body)" stroke="#10345a" stroke-width="3"/>
+ <use href="#shape" fill="url(#scales)"/>
+ <path d="M133 82Q177 147 116 187M26 138L62 142" stroke="#133a60" stroke-width="6" fill="none"/>
+ <path d="M149 149Q208 127 247 155Q224 209 149 149" fill="#2267a4" stroke="#82d3fe" stroke-width="3"/>
+ <circle cx="91" cy="111" r="24" fill="#89d6fa" stroke="#143659" stroke-width="5"/>
+ <circle cx="90" cy="111" r="18" fill="#050e20"/><circle cx="83" cy="104" r="6" fill="white"/>

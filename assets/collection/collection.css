@@ -1,0 +1,69 @@
+#collectionButton{
+ font:700 14px system-ui;color:#b6fff0;background:#103c48;border:1px solid #42918f;
+ border-radius:12px;padding:10px 14px;cursor:pointer
+}
+header+#collectionButton{margin-bottom:22px}
+#sell+#collectionButton{width:100%;margin-top:10px}
+#collectionButton:hover{background:#80efda;color:#062032}
+dialog.collectionWindow{width:min(960px,96vw);height:90dvh;padding:0;background:#061725;border:1px solid #386172;border-radius:28px;overflow:hidden}
+.collectionWindow::backdrop{background:#010b17d9}
+.collectionWindow iframe{width:100%;height:calc(100% - 44px);display:block;border:0}
+.collectionWindow button{display:block;margin:4px 8px 4px auto;width:36px;height:36px;padding:0;background:#103c48;border:0;border-radius:50%;color:white;font:24px system-ui;cursor:pointer}
+
+.Common{--tone:#68efa4}
+.Uncommon{--tone:#67caff}
+.Rare{--tone:#cf9aff}
+.Mythic{--tone:#ff78bd}
+.Legendary{--tone:#ffcf59}
+
+.catchText{color:var(--tone);font-style:normal;font-weight:800}
+#landing strong,#landing #caughtInfo{color:var(--tone)}
+.unlockBurst{position:absolute;inset:0;pointer-events:none;z-index:1;color:var(--tone)}
+.unlockBadge{position:absolute;top:5%;left:50%;transform:translateX(-50%);white-space:nowrap;
+ background:#03172ef5;border:1px solid currentColor;border-radius:24px;padding:7px 14px;
+ text-transform:uppercase;font:900 clamp(10px,2vw,14px) system-ui;letter-spacing:1.4px;
+ box-shadow:0 0 18px color-mix(in srgb,currentColor 50%,transparent)}
+#landing .unlockBadge{top:-10%}
+.unlockBurst i{position:absolute;top:45%;left:50%;font:24px/1 system-ui;
+ text-shadow:0 0 10px currentColor;opacity:0}
+@media(prefers-reduced-motion:no-preference){
+ .unlockBadge{animation:unlockPop .65s ease-out both}
+ .unlockBurst i{animation:unlockSpark 1.2s var(--delay) ease-out both}
+}
+@keyframes unlockPop{
+ from{opacity:0;transform:translateX(-50%) scale(.55)}
+ 60%{opacity:1;transform:translateX(-50%) scale(1.12)}
+}
+@keyframes unlockSpark{
+ from{transform:translate(-50%,-50%) rotate(var(--angle)) translateY(-25px) scale(.2)}
+ 30%{opacity:1}
+ to{transform:translate(-50%,-50%) rotate(var(--angle)) translateY(clamp(-155px,-24vw,-80px)) scale(1.25);opacity:0}
+}
+
+.Divine{--tone:#ffe184;--marble:linear-gradient(115deg,#fff6d5,#ffc048,#92fff6,#fff6d5)}
+.God{
+ --tone:white;
+ --marble:url("god-marble.svg?v=163");
+ --vein-position:50% 50%;
+}
+.fishTile:nth-child(3n+1){--vein-position:12% 25%}
+.fishTile:nth-child(3n+2){--vein-position:83% 70%}
+.fishTile .rarity,.catchText,#landing #caughtName,#landing #caughtInfo,.fishTile .speciesName{
+ background:var(--tone) var(--marble,none) var(--vein-position,center) / 320px 80px;
+ font-weight:900;
+}
+.catchText,#landing #caughtName,#landing #caughtInfo,.fishTile .speciesName{
+ background-clip:text;
+ -webkit-background-clip:text;
+ -webkit-text-fill-color:transparent;
+}
+.fishTile .rarity{
+ border-bottom:0;
+ color:#091425;
+ text-shadow:0 0 4px var(--tone),0 0 7px var(--tone);
+}
+@media(forced-colors:active){
+ .catchText,#landing #caughtName,#landing #caughtInfo,.fishTile .speciesName{
+  -webkit-text-fill-color:currentColor;
+ }
+}

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="80" viewBox="0 0 320 80">
+ <defs>
+  <linearGradient id="gold" x2="0.3" y2="1" spreadMethod="reflect">
+   <stop stop-color="#a3670c"/><stop offset=".32" stop-color="#efbb43"/>
+   <stop offset=".52" stop-color="#ffed98"/><stop offset=".74" stop-color="#cf8c0d"/><stop offset="1" stop-color="#ffe28a"/>
+  </linearGradient>
+  <filter id="stone" x="-30%" y="-60%" width="160%" height="220%">
+   <feTurbulence type="fractalNoise" baseFrequency=".045 .08" numOctaves="4" seed="31" result="grain"/>
+   <feDisplacementMap in="SourceGraphic" in2="grain" scale="27" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <path id="veins" d="M-20 65L30 37 42 16 85 -20M62 104L81 65 119 45 132 17 169 -15M138 99L162 48 201 29 232 -17M214 104L262 62 276 34 344 3"/>
+ </defs>
+ <g filter="url(#stone)" fill="none" stroke="url(#gold)">
+  <use href="#veins" stroke="#dcd7ce" stroke-width="14" opacity=".48"/>
+  <use href="#veins" stroke-width="4"/>
+  <path stroke-width="1.4" d="M7 -12L19 21 30 37 22 81M39 19L88 23 119 45 154 38 200 30 208 90M87 61L110 96M151 66L99 81M235 89L228 52 276 34 250 -8M290 29L322 76M120 44L109 5 80 -7"/>
+ </g>
+</svg>

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ficsh — The Ultimate Fishing Adventure</title>
+<style>
+*{box-sizing:border-box}
+:root{--sea:#062e37;--gold:#ffbd67;--sand:#fff4d9}
+body{margin:0;color:var(--sand);background:var(--sea);font:17px/1.6 system-ui,sans-serif}
+.wrap{width:min(1140px,88%);margin:auto}
+a{color:inherit;text-decoration:none;font-weight:700}
+a:hover{text-decoration:underline}
+header{position:relative;isolation:isolate;color:var(--sea);background:linear-gradient(#a5e0dd,#fff0c5 45%,#ffad73 74%)}
+nav,nav div,.brand{display:flex;align-items:center;gap:clamp(14px,3vw,42px)}
+nav{justify-content:space-between;padding:22px 0;border-bottom:1px solid #06303938;font-size:15px}
+.brand{font:bold italic 32px Georgia;gap:8px}
+.landscape{position:absolute;bottom:0;width:100%;height:100%;z-index:-1}
+.intro{padding:clamp(64px,7vw,124px) 0 clamp(200px,17vw,340px)}
+small{font:bold 13px/1.5 monospace;text-transform:uppercase;letter-spacing:2px;color:var(--gold)}
+header small{color:inherit}
+h1,h2,h3{font-family:Georgia,serif;margin:0;line-height:1.06}
+h1{font-size:clamp(100px,13vw,185px);letter-spacing:-.08em;font-style:italic}
+.intro p{max-width:min(42%,460px);font-weight:500;margin:16px 0 26px}
+.button{display:inline-block;border-radius:40px;background:var(--sea);color:white;padding:14px 25px}
+.button:hover{background:#14545b;text-decoration:none}
+section{padding:60px 0}
+h2{font-size:clamp(36px,5vw,66px);letter-spacing:-.045em;margin:12px 0 22px}
+h3{font-size:25px}
+section p{color:#c2dedb;max-width:690px}
+strong{color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:32px}
+figure{margin:0;background:linear-gradient(145deg,#16535c,#0a3a45);border:1px solid #ffffff24;border-radius:18px;padding:16px;text-align:center}
+figure img{width:100%;aspect-ratio:398/288;object-fit:contain;display:block;border-radius:12px;transition:transform .35s}
+figure:hover img{transform:translateY(-6px)}
+figcaption{font:bold 21px Georgia;padding:12px 0}
+#islands{background:#ffedcb;color:var(--sea)}
+#islands small{color:#965022}
+#islands p{color:#20494d}
+.places{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.places span{border:1px solid #16393c55;padding:10px 18px;border-radius:40px;font-weight:700}
+.activities{grid-template-columns:repeat(3,1fr);gap:32px}
+article{border-top:1px solid #ffffff40;padding-top:22px}
+article h3{margin-top:12px}
+footer{text-align:center;background:#041f29;padding:50px 6%}
+footer p{font:italic 25px Georgia;color:var(--gold)}
+.swell{animation:roll 8s ease-in-out infinite alternate}
+@keyframes roll{to{transform:translate(-35px,6px)}}
+@media(max-width:800px){
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .activities{grid-template-columns:1fr}
+ .intro{padding:48px 0 54vw}
+ .intro p{max-width:480px}
+ .landscape{width:155%;height:73vw;right:0}
+ header{overflow:hidden;background:linear-gradient(#a5e0dd,#fff0c5 55%,#ffad73 82%)}
+ figure{padding:6px}
+ figcaption{font-size:17px}
+ nav{font-size:13px}
+ .brand{font-size:24px}
+ .brand svg{display:none}
+ section{padding:42px 0}
+}
+@media(prefers-reduced-motion:reduce){.swell{animation:none}figure img{transition:none}}
+ .watch{display:inline-block;padding:12px 14px;text-decoration:underline;text-underline-offset:4px}
+#gameplay{padding-bottom:0}
+video{width:100%;height:auto;display:block;background:#041f29;border-radius:18px;border:1px solid #ffffff38}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 16px;margin-top:24px}
+.gallery a{display:block;cursor:zoom-in}
+.gallery img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#041f29;border-radius:12px;margin-bottom:6px}
+.gallery a:hover img,.gallery a:focus-visible img{outline:2px solid var(--gold)}
+@media(max-width:800px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:490px){.gallery{grid-template-columns:1fr}.watch{padding:10px 6px}.button{padding:12px 15px}}
+</style>
+</head>
+<body id="top">
+<header>
+<nav class="wrap" aria-label="Main">
+ <a class="brand" href="#top"><svg width="38" height="28" viewBox="0 0 38 28" aria-hidden="true"><path fill="currentColor" d="M0 4L10 11Q24 -2 38 14Q24 30 10 17L0 24Q5 14 0 4"/><circle cx="29" cy="12" r="2" fill="#fff4d9"/></svg>Ficsh</a>
+ <div><a href="#fish">Fish</a><a href="#islands">Islands</a><a href="#adventure">Adventures</a></div>
+</nav>
+<div class="wrap intro">
+ <small>The ultimate fishing adventure</small>
+ <h1>Ficsh</h1>
+ <p>Set sail for mysterious islands, rare fish and sunken treasure. Keep an eye on the horizon. Pirates sail these waters, too.</p>
+ <a class="button" href="https://azure-kitsune.github.io/Casper-Its_ethan_1987-Brooks/">▶ Play Ficsh</a>
+ <a class="watch" href="#gameplay">Watch trailer ↓</a>
+</div>
+<svg class="landscape" viewBox="0 0 1440 720" preserveAspectRatio="none" role="img" aria-label="A sailboat crosses a golden sunset between palm-covered islands.">
+<defs>
+ <linearGradient id="water" x2="0" y2="1"><stop stop-color="#4dbbb6"/><stop offset=".55" stop-color="#117887"/><stop offset="1" stop-color="#062e37"/></linearGradient>
+ <g id="palm" fill="#104451">
+  <path d="M0 0Q14 -66 -10 -123Q26 -70 12 0"/>
+  <path d="M-8 -116Q-64 -177 -93 -105Q-55 -132 -8 -116Q-78 -119 -68 -57Q-43 -98 -8 -116Q-19 -81 3 -52Q9 -96 -8 -116Q44 -115 69 -75Q68 -137 -8 -116Q22 -150 57 -142Q4 -177 -8 -116Q-18 -174 -54 -168Q-23 -147 -8 -116"/>
+ </g>
+ <path id="bird" d="M0 0Q12 -3 20 9Q28 -5 44 -6Q27 1 21 16Q12 4 0 0" fill="#17424a"/>
+</defs>
+<circle cx="1060" cy="350" r="169" fill="#fff9ca"/>
+<g fill="#fff7d8" opacity=".85">
+ <path d="M648 248Q700 224 769 229Q830 183 883 228L1006 248Z"/>
+ <path d="M1120 182L1210 167Q1280 121 1348 159L1440 164V182Z"/>
+</g>
+<use href="#bird" x="830" y="157"/><use href="#bird" x="888" y="129"/><use href="#bird" x="924" y="180"/>
+<path fill="#bf8580" d="M580 513L748 411L795 429L863 391L975 479L1060 510L1213 424L1271 438L1440 320V540H580Z"/>
+<path fill="#39747a" d="M0 445L144 490L380 511L652 501L787 453L944 510L1162 510L1360 394L1440 395V560H0Z"/>
+<path fill="url(#water)" d="M0 508H1440V720H0Z"/>
+<path fill="#ffe19b" d="M884 508H1219L1132 518L1192 524L947 531L1020 538L1159 545L982 553L1126 563L1011 571L1097 581L990 591L1107 603L1008 607L1077 616L1036 634L1056 613L958 603L1049 580L938 568L1003 559L907 546L963 535L878 523L989 517Z"/>
+<use href="#palm" transform="translate(1350 456) rotate(-18) scale(1.35)"/>
+<use href="#palm" transform="translate(1384 446) rotate(14) scale(.86)"/>
+<path fill="#104451" d="M1190 518Q1240 479 1270 477Q1302 430 1352 432Q1397 383 1440 398V519Z"/>
+<g transform="translate(948 536)">
+ <path stroke="#123340" stroke-width="5" d="M0 0V-233"/>
+ <path fill="#ec6649" d="M0 -232L-65 -214L0 -204Z"/>
+ <path fill="#fffbe5" d="M-7 -196Q-38 -95 -131 -30Q-69 -47 -7 -20Z"/>
+ <path fill="#f38757" d="M7 -174Q110 -112 117 -35Q53 -56 7 -23Z"/>
+ <path fill="#ffd093" d="M18 -152Q81 -109 98 -53L76 -58Q68 -101 18 -152"/>
+ <path fill="#123340" d="M-145 -16Q0 6 156 -26L119 9H-110Z"/>
+ <path fill="#cd673e" d="M-122 -7Q0 8 133 -15L116 -2Q0 13 -110 0Z"/>
+</g>
+<path stroke="#ccfff0" stroke-width="3" opacity=".65" d="M99 538h180m80 32h90m160 -40h130m-41 64h131m285 -33h102m-39 42h166"/>
+<path class="swell" fill="#095564" d="M0 583Q180 550 370 612T783 613T1160 630T1520 590V720H0Z"/>
+<path fill="#062e37" d="M0 624Q210 682 425 649T818 662T1140 650T1440 642V721H0Z"/>
+</svg>
+</header>
+<main>
+<section class="wrap" id="gameplay">
+ <small>Gameplay trailer · 24 seconds</small>
+ <h2>Ficsh in action</h2>
+ <video controls playsinline preload="none" width="1920" height="1080" poster="fisch-media/sunset-cay.png" aria-label="Ficsh trailer with music, an Aurora Trout catch, underwater exploration and a pirate battle">
+  <source src="fisch-media/trailer.mp4" type="video/mp4">
+  <a href="fisch-media/trailer.mp4">Open the gameplay trailer</a>
+ </video>
+ <div class="gallery">
+  <a href="fisch-media/sunset-cay.png"><img loading="lazy" src="fisch-media/sunset-cay.png" alt="Treasure and cannons on deck with a ship on the horizon">Sunrise near Sunset Cay</a>
+  <a href="fisch-media/deserted-island.png"><img loading="lazy" src="fisch-media/deserted-island.png" alt="Palm trees and a moonlit beach seen from the dock">Deserted Island</a>
+  <a href="fisch-media/wreck.png"><img loading="lazy" src="fisch-media/wreck.png" alt="Fish swimming above a broken ship and submerged crates">Diving at Frost Isle</a>
+  <a href="fisch-media/catches.png"><img loading="lazy" src="fisch-media/catches.png" alt="Collection entries for Kitsune Koi, Coelacanth and other rare catches">The fish collection</a>
+  <a href="fisch-media/market.png"><img loading="lazy" src="fisch-media/market.png" alt="Sale prices for Solar Dragon Carp, Aurora Trout and Porbeagle">The Fish Market</a>
+  <a href="fisch-media/moonlight.png"><img loading="lazy" src="fisch-media/moonlight.png" alt="A lantern-lit deck and a reward of 150 coins under the stars">After the raid</a>
+ </div>
+</section>
+<section class="wrap" id="fish">
+ <small>Field guide &nbsp; / &nbsp; Rare finds</small>
+ <h2>Over 160 fish to discover</h2>
+ <p>Fill your collection from Common to Divine. Some creatures have just a <strong>0.01% chance</strong> of appearing. Look out for these four.</p>
+ <div class="grid">
+  <figure>
+   <img src="fisch-media/baiji.png" alt="">
+   <figcaption>Baiji</figcaption>
+  </figure>
+  <figure>
+   <img src="fisch-media/aurora-crownfin.png" alt="">
+   <figcaption>Aurora Crownfin</figcaption>
+  </figure>
+  <figure>
+   <img src="fisch-media/eclipse-angler.png" alt="">
+   <figcaption>Eclipse Angler</figcaption>
+  </figure>
+  <figure>
+   <img src="fisch-media/kitsune-koi.png" alt="">
+   <figcaption>Kitsune Koi</figcaption>
+  </figure>
+ </div>
+</section>
+<section id="islands">
+ <div class="wrap">
+  <small>Island guide</small>
+  <h2>Beyond the next horizon</h2>
+  <p>Cast in warm tropical waters, then head north to the ice. Each destination has its own fish to discover, from the shores of magical kingdoms to the shadows of haunted wrecks.</p>
+  <div class="places"><span>Tropical waters</span><span>Frozen shores</span><span>Volcanic islands</span><span>Magical kingdoms</span><span>Haunted shipwrecks</span></div>
+ </div>
+</section>
+<section class="wrap" id="adventure">
+ <small>Life at sea</small>
+ <h2>Between casts</h2>
+ <p>Watch daylight fade as the waves roll in. Atmospheric music follows you from the last glow of sunset to your next night at sea.</p>
+ <div class="grid activities">
+  <article><small>01 / At port</small><h3>Visit the Fish Market</h3><p>Sell your catch for coins. Upgrade your rod, try specialized hooks and premium bait, or save for a faster boat.</p></article>
+  <article><small>02 / Below the surface</small><h3>Dive for treasure</h3><p>Strap on scuba gear or pilot a submarine. Hunt fish, collect precious gems and search the seabed for sunken chests.</p></article>
+  <article><small>03 / On deck</small><h3>Battle pirates</h3><p>Defend your treasure, board enemy ships and defeat their crews. Watch their ships sink beneath the waves.</p></article>
+ </div>
+</section>
+</main>
+<footer>Can you collect every fish, conquer the pirates and become the greatest fisherman in Ficsh?
+ <p>Cast your line. Explore the unknown. Become a legend.</p>
+ <a href="#top">Back to top ↑</a>
+</footer>
+</body>
+</html>
