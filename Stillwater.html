@@ -3,9 +3,270 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Stillwater</title>
+  <meta name="theme-color" content="#fffaf0">
+  <meta name="description" content="Set sail from Mossy Cove to find Jerry, your lost betta fish. Watch the Stillwater trailer, learn to reel in a catch, and play in your browser.">
+  <title>Stillwater — A Cozy Fishing Adventure | Winter Club</title>
+  <style>
+    :root {
+      --paper: #fffaf0;
+      --ink: #103f40;
+      --teal: #116257;
+      --orange: #ee7944;
+      --text: #315252;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+    * { box-sizing: border-box }
+    body { margin: 0; color: var(--ink); background: var(--paper); font: 16px/1.6 "Segoe UI", system-ui, sans-serif }
+    h1, h2, h3, p, figure { margin: 0 }
+    h1, h2, h3, .brand { font-family: var(--serif); font-weight: 700; line-height: 1.08; letter-spacing: -.03em }
+    a { color: inherit; text-decoration: none }
+    svg, img, video { display: block; max-width: 100% }
+    a:focus-visible, video:focus-visible { outline: 3px solid #c55320; outline-offset: 5px }
+    .wrap { width: min(86%, 1260px); margin-inline: auto }
+    header { background: var(--paper); border-bottom: 1px solid #143e381a }
+    header .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 78px }
+    .brand, .back, nav, .actions, .btn, .label, .section-heading, footer .wrap { display: flex; align-items: center }
+    .brand { justify-self: start; gap: 10px; font-size: 28px }
+    .brand svg { width: 43px; color: var(--teal) }
+    nav { gap: clamp(26px, 3.5vw, 60px) }
+    nav a, .back, footer a { font-size: 15px; font-weight: 650 }
+    nav a { padding: 12px 0; position: relative }
+    nav a:hover, .back:hover, footer a:hover { color: #ae461e }
+    nav a::after {
+      content: ""; position: absolute; inset: auto 12% 4px; height: 3px;
+      background: var(--orange); border-radius: 50px; transform: scaleX(0);
+    }
+    nav a[aria-current]::after, nav a:hover::after { transform: scaleX(1) }
+    .back { justify-self: end; gap: 9px; padding: 8px 17px; border: 1px solid #103f4066; border-radius: 30px }
+    .back:hover { border-color: currentColor }
+
+    .hero {
+      position: relative; display: grid; align-items: center; min-height: clamp(550px, 43vw, 920px);
+      background: #ffe9c6 url("assets/stillwater/mossy-cove.webp") center / cover no-repeat;
+      padding-block: 68px 102px;
+    }
+    .label {
+      gap: 12px; font-size: 13px; font-weight: 750; letter-spacing: .17em;
+      text-transform: uppercase; line-height: 1.45;
+    }
+    .label::before { content: ""; width: 36px; height: 2px; background: #d96838 }
+    h1 { font-size: clamp(82px, 8.15vw, 140px); margin: 12px 0 15px -.047em; letter-spacing: -.036em }
+    .lead { font-size: clamp(18px, 1.42vw, 23px); line-height: 1.55; max-width: 23em; font-weight: 500; text-wrap: pretty }
+    .actions { gap: 16px; flex-wrap: wrap; margin-top: 32px }
+    .btn {
+      width: fit-content; min-height: 56px; gap: 11px; justify-content: center;
+      border-radius: 40px; background: var(--ink); color: white; border: 1.5px solid var(--ink);
+      font-weight: 700; padding: 13px 26px; line-height: 1.25; text-align: center;
+    }
+    .btn:hover { background: var(--teal); border-color: var(--teal) }
+    .watch { color: var(--ink); background: #fffaf0c9 }
+    .watch:hover { background: var(--paper); border-color: var(--ink) }
+    .shore { position: absolute; bottom: -1px; width: 100%; height: clamp(24px, 3.4vw, 70px); fill: var(--paper) }
+
+    #gameplay { padding-block: clamp(40px,4vw,72px) clamp(62px,6.5vw,108px) }
+    .section-heading { justify-content: center; gap: 24px; margin-bottom: 36px }
+    h2 { font-size: clamp(36px, 3.6vw, 60px); text-wrap: balance }
+    .section-heading svg { width: 56px; color: #4b887d }
+    .scenes { display: grid; grid-template-columns: repeat(3,1fr); gap: clamp(22px,2.5vw,42px) }
+    article img { width: 100%; aspect-ratio: 1.78; object-fit: cover; border-radius: 20px }
+    h3 { font-size: clamp(24px,2vw,32px); margin: 22px 0 10px }
+    article p, .story { color: var(--text); font-size: 17px; text-wrap: pretty }
+    #trailer { background: #e1f1e8; padding-block: clamp(58px,6vw,96px) }
+    #trailer .wrap { display: grid; grid-template-columns: 1.55fr 1fr; align-items: center; gap: 6% }
+    #trailer h2 { margin-block: 14px 18px }
+    video { width: 100%; aspect-ratio: 2; background: #103f40; border-radius: 20px; box-shadow: 0 14px 38px #103f4026 }
+    #trailer .btn { margin-top: 24px }
+    footer .wrap { justify-content: space-between; gap: 16px; padding-block: 28px }
+
+    @media (min-width: 1900px) {
+      .hero { background-position: 30% 46% }
+      .hero .wrap { width: 84% }
+    }
+    @media (max-width: 1170px) {
+      .wrap { width: 90% }
+      .hero { background-position: 54% center }
+      .hero .lead { max-width: 40vw }
+      .btn { padding-inline: 20px; font-size: 15px }
+      .actions { gap: 12px }
+    }
+    @media (max-width: 960px) {
+      .hero {
+        min-height: 500px; padding-block: 52px 80px;
+        background-image: linear-gradient(90deg, #ffe9c5aa 16%, transparent 58%), url("assets/stillwater/mossy-cove.webp");
+      }
+      .hero .lead { max-width: 43vw; font-size: 17px }
+      h1 { font-size: 8.7vw }
+      .btn { min-height: 50px; padding: 12px 16px; gap: 8px }
+      .actions { margin-top: 22px }
+      .label { font-size: 11px }
+      .brand { font-size: 24px; gap: 6px }
+      .brand svg { width: 35px }
+      .scenes { gap: 18px }
+      article p, .story { font-size: 16px }
+      #trailer .wrap { grid-template-columns: 1.25fr 1fr; gap: 4% }
+    }
+    @media (max-width: 800px) {
+      header .wrap { grid-template-columns: 1fr auto; padding-top: 13px }
+      nav { grid-column: 1/-1; grid-row: 2; justify-content: center; gap: 9vw; padding-bottom: 5px }
+      nav a, .back { font-size: 14px }
+      .back { padding: 6px 12px }
+      .hero {
+        min-height: 0; text-align: center; padding-block: 42px min(68vw, 412px);
+        --art-height: min(78vw, 500px);
+        background: linear-gradient(#ffeaca calc(100% - var(--art-height)), transparent calc(100% - var(--art-height) * .73)),
+                    url("assets/stillwater/mossy-cove.webp") 91% bottom / auto var(--art-height) no-repeat #ffeaca;
+      }
+      .hero .wrap { width: 96% }
+      .label, .actions { justify-content: center }
+      .label::after { content: ""; width: 36px; height: 2px; background: #d96838 }
+      h1 { font-size: clamp(56px, 15.8vw, 92px); margin-block: 10px 12px }
+      .hero .lead { max-width: min(92%, 440px); margin: auto; text-wrap: balance }
+      .btn { padding: 12px 17px; font-size: 14px }
+      .section-heading { gap: 14px; margin-bottom: 28px }
+      .section-heading svg { width: 36px }
+      .section-heading h2 { font-size: clamp(26px, 7vw, 40px) }
+      .scenes, #trailer .wrap { grid-template-columns: 1fr; gap: 34px; max-width: 540px; margin: auto }
+      h3 { margin: 16px 0 7px; font-size: 27px }
+      #trailer .wrap { text-align: center; gap: 26px }
+      #trailer .btn { margin-inline: auto }
+    }
+    @media (max-width: 390px) {
+      .actions { gap: 8px }
+      .btn { font-size: 13px; gap: 6px; padding-inline: 11px }
+      .btn svg { width: 18px }
+      .label { letter-spacing: .1em; gap: 8px }
+      .section-heading svg { width: 26px }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth }
+      .btn, nav a::after { transition: background .2s, transform .2s }
+      .btn:hover { transform: translateY(-2px) }
+    }
+  </style>
 </head>
-<body>
-  <!-- Add the GitHub Pages game link here. -->
+<body id="overview">
+  <header>
+    <div class="wrap">
+      <a class="brand" href="#overview">
+        <svg aria-hidden="true" viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round">
+          <path fill="#f6874c" stroke="none" d="M11 20a13 13 0 0 1 26 0c-6-3-9 4-15 1s-7-3-11-1Z"/>
+          <path d="M3 25q5 4 10 0t10 0 10 0 11 0M8 33q4 3 9 0t10 0 11 0"/>
+        </svg>
+        Stillwater
+      </a>
+      <nav aria-label="Stillwater">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#gameplay">Gameplay</a>
+        <a href="#trailer">Trailer</a>
+      </nav>
+      <a class="back" href="index.html">
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 10H3m6-6-6 6 6 6"/>
+        </svg>
+        All games
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="game-title">
+      <div class="wrap">
+        <p class="label">A cozy fishing adventure</p>
+        <h1 id="game-title">Stillwater</h1>
+        <p class="lead">Cast a line, explore quiet islands, and search the waters beyond Mossy Cove for Jerry, your lost betta fish.</p>
+        <div class="actions">
+          <a class="btn" href="https://cautiontapefz.github.io/Fisch/" target="_blank" rel="noopener">
+            <svg aria-hidden="true" width="24" height="22" viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="M8 4h10c3.1 0 4.4 3.1 5.4 8l.7 3.4c.7 4.4-2.7 5.3-5.4 2L16.5 15h-7l-2.2 2.4c-2.7 3.3-6.1 2.4-5.4-2l.7-3.4C3.6 7.1 4.9 4 8 4Z"/>
+              <path d="M6 10h4M8 8v4m8-1h.2M19 9h.2"/>
+            </svg>
+            Play Stillwater
+          </a>
+          <a class="btn watch" href="#trailer">
+            <svg aria-hidden="true" width="21" height="21" viewBox="0 0 22 22">
+              <circle cx="11" cy="11" r="9.6" fill="none" stroke="currentColor" stroke-width="1.7"/>
+              <path d="M9 6.8v8.4l6.6-4.2z" fill="currentColor"/>
+            </svg>
+            Watch trailer
+          </a>
+        </div>
+      </div>
+      <svg class="shore" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1440 54">
+        <path d="M0 25Q155 58 352 29T735 27T1116 23T1440 26V54H0Z"/>
+      </svg>
+    </section>
+
+    <section id="gameplay" class="wrap" aria-labelledby="gameplay-title">
+      <div class="section-heading">
+        <svg aria-hidden="true" viewBox="0 0 52 20">
+          <path id="waves" d="M2 6q6-6 12 0t12 0 12 0 12 0M2 15q6-6 12 0t12 0 12 0 12 0" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        </svg>
+        <h2 id="gameplay-title">Life on the water</h2>
+        <svg aria-hidden="true" viewBox="0 0 52 20"><use href="#waves"/></svg>
+      </div>
+      <div class="scenes">
+        <article>
+          <img src="assets/stillwater/fishing.webp" alt="An angler reeling in a fish with the green catch bar at the end of the pier.">
+          <h3>Reel in a catch</h3>
+          <p>Cast from the pier and watch for a bite. Hold F to move the bar right and release to slide left. Keep the fish inside until you land it.</p>
+        </article>
+        <article>
+          <img src="assets/stillwater/harbor.webp" alt="A small sailboat on the counter of the harbor’s boat shop.">
+          <h3>Gear up at the harbor</h3>
+          <p>Sell your catch at Marina’s rod shop. Spend your coins on a better rod or save up for a boat of your own.</p>
+        </article>
+        <article>
+          <img src="assets/stillwater/island.webp" alt="The view from a motorboat approaching an island lined with pine trees.">
+          <h3>Sail beyond the cove</h3>
+          <p>Follow the sea chart to new islands. As you cross the bay, keep an eye out for a flash of red and blue in the waves.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="trailer" aria-labelledby="trailer-title">
+      <div class="wrap">
+        <video controls playsinline preload="metadata" poster="assets/stillwater/story.webp" aria-label="Stillwater gameplay trailer" src="Stillwater-Trailer.mp4">
+          <a href="Stillwater-Trailer.mp4">Watch the Stillwater trailer</a>
+        </video>
+        <div>
+          <p class="label">Game trailer</p>
+          <h2 id="trailer-title">A promise at the pier</h2>
+          <p class="story">You brought Jerry to the pier to show him the biggest bowl in the world. Then a gust of wind tipped his bowl into the sea. Now you’ve got a promise to keep.</p>
+          <a class="btn" href="https://cautiontapefz.github.io/Fisch/" target="_blank" rel="noopener">
+            Play Stillwater <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap"><a href="index.html">Winter Club</a><a href="#overview">Back to top ↑</a></div>
+  </footer>
+  <script>
+    const trailer = document.querySelector('video');
+    document.querySelector('.watch').addEventListener('click', () => {
+      trailer.play().catch(() => trailer.focus({preventScroll: true}));
+    });
+
+    document.querySelectorAll('a[target="_blank"], a[href="#overview"]').forEach(link => {
+      link.addEventListener('click', () => trailer.pause());
+    });
+
+    const links = document.querySelectorAll('nav a');
+    const gameplay = document.querySelector('#gameplay');
+    const trailerSection = document.querySelector('#trailer');
+    function markSection() {
+      const atBottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      const current = atBottom || trailerSection.getBoundingClientRect().top < innerHeight / 3
+        ? 2 : gameplay.getBoundingClientRect().top < innerHeight / 3 ? 1 : 0;
+      if (links[current].hasAttribute('aria-current')) return;
+      links.forEach(link => link.removeAttribute('aria-current'));
+      links[current].setAttribute('aria-current', 'location');
+    }
+    window.addEventListener('scroll', markSection, {passive: true});
+    window.addEventListener('resize', markSection);
+    markSection();
+  </script>
 </body>
 </html>
