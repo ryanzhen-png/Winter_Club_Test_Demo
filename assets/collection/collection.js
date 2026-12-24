@@ -64,7 +64,7 @@ function rollAtlas(names,gear){
  return names.find((_,i)=>(roll-=chances[i])<0)||names[names.length-1]
 }
 
-const collectionPage=new URL('Fish-Unlocked.html',document.currentScript.src)
+const collectionPage=new URL('../../Fish-Unlocked.html',document.currentScript.src)
 function catchLog(group,bag=[]){
  const key='ficsh.collection.'+group
  const owned=new Set()
