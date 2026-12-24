@@ -25,6 +25,7 @@ function onFoot(active){
  castView=null
  walker=active?{x:.5,y:.73,steps:0,angle:0,pitch:s.place===cursedShip ? .26:0}:null
  keys.clear()
+ $("chartKey").hidden=$("searchSand").hidden=true
  $("services").hidden=!active
  $("troll").hidden=active
  $("port").textContent=active?"F · Board":"F · Exit"
@@ -54,7 +55,11 @@ function launch(from){
  say("Sail with WASD. Red dots are pirates. B boards within 45 m.")
  previous=performance.now();trip=requestAnimationFrame(sail)
 }
-$("start").onclick=()=>launch(-1)
+$("start").onclick=()=>{
+ if(s.boat===submarineId)s.boat=0
+ launch(-1)
+ say("At the helm · W/S sail · A/D steer · F lands near an island")
+}
 $("troll").onclick=()=>{
  if(mode||walker||ocean.hidden)return
  trolling=true
@@ -132,6 +137,7 @@ window.addEventListener("keydown",e=>{
  if(shipDefense.player||panel.hidden||document.querySelector("dialog[open]")||mode==="dive")return
  const k=keyName(e)
  if(!ocean.hidden&&["w","a","s","d"].includes(k)){e.preventDefault();keys.add(k);return}
+ if(k==="e"&&!mode&&walker&&!ocean.hidden&&s.place!==cursedShip){if(!e.repeat)islandHunt.search();return}
  if(!["q","e","z"," ","f","b","escape"].includes(k))return
  if(k===" "&&ocean.hidden&&e.target.tagName==="BUTTON")return
  e.preventDefault()
@@ -265,6 +271,23 @@ function finishLight(light,cockpit=false){
  const minutes=Math.floor(light.hours*60)
  label(String(Math.floor(minutes/60)).padStart(2,'0')+':'+String(minutes%60).padStart(2,'0'),w-100,82,14)
 }
+// Keep the helm visible on devices without WebGL.
+const woodenBow=new Image(),steeringWheel=new Image()
+woodenBow.src="boat1.png"
+steeringWheel.src="helm.png"
+function paintSailingBoat(t){
+ ctx.save()
+ ctx.translate(w/2,h*(.46+.005*Math.sin(t*2)))
+ ctx.rotate(boat.bank*.035)
+ const width=Math.max(w*1.12,h*.92)
+ if(woodenBow.naturalWidth)ctx.drawImage(woodenBow,-width/2,-h*.066,width,h*.68)
+ else poly("#914622",0,0,w*.65,h*.36,w*.65,h*.65,-w*.65,h*.65,-w*.65,h*.36)
+ const wheel=Math.min(w*.73,h*.56)
+ ctx.translate(0,h*.28)
+ ctx.rotate(boat.bank*.29)
+ if(steeringWheel.naturalWidth)ctx.drawImage(steeringWheel,-wheel/2,-wheel*.28,wheel,wheel*.56)
+ ctx.restore()
+}
 function render(now,sorted){
  const player=shipDefense.player
  const t=now/1000,b=boat,c=w/2,heading=b.a-(player?.yaw||0)
@@ -313,7 +336,7 @@ function render(now,sorted){
  }
  const cockpit=s.boat===submarineId&&!player
  finishLight(light,cockpit)
- if(s.boat!==submarineId)shipDefense.paint(t,light)
+ if(s.boat!==submarineId&&!shipDefense.paint(t,light))paintSailingBoat(t)
  if(player)return
  if(trolling)label("Trolling · "+Math.floor(b.trollDistance)+" m",c,55,14)
  const target=sorted[0]
@@ -515,6 +538,7 @@ function walk(now,dt){
  finishLight(light)
  if(!rendered)drawRod(now)
  else if(lifting)liftFish(now,world3D.tip.x,world3D.tip.y)
+ islandHunt.paint(now,p,horizon,f,eye)
  const dx=45-p.x*90,dy=43.8-p.y*60
  const diff=Math.atan2(dx,-dy)-p.angle
  const angle=Math.atan2(Math.sin(diff),Math.cos(diff))
