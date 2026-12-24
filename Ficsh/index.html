@@ -157,8 +157,47 @@ body:not(.aboard) #troll,.casting #troll{display:none}
 <div id="dive" hidden><div id="air"></div><div id="diveCatch" role="status"></div><button hidden class="gold" id="openChest">F &middot; Open treasure chest</button><button id="surface">Surface</button></div>
 <main>
 <h1>Ficsh</h1>
-<button id="start" class="gold">Start Ficshing Adventure</button>
+<button id="start" class="gold">Start Adventure · Sail a boat</button>
 <button id="hunt">Island treasure hunt</button>
+<p id="launchError" role="alert" hidden></p>
+<noscript>Open this page in a browser with JavaScript enabled to sail.</noscript>
+<script>
+// Accept one launch request even while the game scripts are downloading.
+const launchGate=(()=>{
+ const start=document.getElementById("start"),hunt=document.getElementById("hunt")
+ const warning=document.getElementById("launchError")
+ function reportFailure(event){
+  if(event.target instanceof HTMLScriptElement){
+   const file=new URL(event.target.src).pathname.split("/").pop()
+   warning.textContent="Could not load "+file+". Reload the game or open the full Ficsh folder."
+  }else if(event instanceof ErrorEvent&&warning.hidden){
+   warning.textContent="Game startup failed. "+event.message
+  }else return
+  warning.hidden=false
+ }
+ window.addEventListener("error",reportFailure,true)
+ let pending=null
+ function queue(e){
+  e.stopImmediatePropagation()
+  pending=e.currentTarget
+  start.disabled=hunt.disabled=true
+  pending.textContent="Loading adventure…"
+ }
+ for(const b of [start,hunt]){
+  b.dataset.title=b.textContent
+  b.addEventListener("click",queue,true)
+ }
+ return ()=>{
+  window.removeEventListener("error",reportFailure,true)
+  for(const b of [start,hunt]){
+   b.removeEventListener("click",queue,true)
+   b.disabled=false
+   b.textContent=b.dataset.title
+  }
+  pending?.click()
+ }
+})()
+</script>
 <section hidden>
 <header><button id="menu" aria-label="Main menu">Ficsh</button><span id="coins"></span></header>
 <button id="island" style="width:100%"></button>
@@ -213,8 +252,8 @@ body:not(.aboard) #troll,.casting #troll{display:none}
 <small id="chances"></small>
 <div id="items"></div>
 </dialog>
-<link rel="stylesheet" href="../assets/collection/collection.css?v=175">
-<script src="../assets/collection/collection.js?v=181"></script>
+<link rel="stylesheet" href="collection/collection.css?v=175">
+<script src="collection/collection.js?v=181"></script>
 <script src="submarine.js"></script>
 <script src="special-art.js?v=188"></script>
 <script src="fish.js?v=188"></script>
@@ -478,7 +517,7 @@ function change(m,t){
  draw()
 }
 function play(on){
- playMusic(on)
+ try{playMusic(on)}catch(error){console.warn("Audio unavailable",error)}
  if(parent!==window)parent.postMessage({type:"ficsh-play",active:on},"*")
  panel.hidden=!on;$("hunt").hidden=on;$("start").hidden=document.querySelector("h1").hidden=on
  change("","Z casts your line. Q shakes the bait. E reels in after a bite.")
@@ -651,7 +690,7 @@ $("scuba").onclick=()=>{
 <script src="three.min.js"></script>
 <script src="tackle.js?v=181"></script>
 <script src="island3d.js?v=153"></script>
-<script src="voyage.js?v=192"></script>
+<script src="voyage.js?v=194"></script>
 <script src="profiles.js?v=188"></script>
 <script src="swimmers.js?v=184"></script>
 <script src="treasure.js?v=2"></script>
@@ -663,7 +702,7 @@ $("scuba").onclick=()=>{
 <script src="fleet.js?v=190"></script>
 <script src="galleon.js?v=180"></script>
 <script src="deck.js"></script>
-<script src="boarding.js?v=190"></script>
+<script src="boarding.js?v=191"></script>
 <script>
 function openMap(region){
  if(region<0)return
@@ -672,6 +711,7 @@ function openMap(region){
 const mapSlug=name=>name.toLowerCase().replaceAll(" ","-")
 const requestedMap=new URLSearchParams(location.search).get("map")
 if(requestedMap)openMap(maps.findIndex(([name])=>mapSlug(name)===requestedMap))
+launchGate()
 if(localDeveloper){
  const script=document.createElement("script")
  script.src="admin.js?v=190"

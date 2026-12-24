@@ -300,6 +300,7 @@
   catch{canRender=false;reset();return}
   boxPos=paintShip(t,light,raid,vault.open,player)
   if(raid)overlay()
+  return true
  }
  return {tick,paint,reset,setPiratesPaused,get piratesPaused(){return piratesPaused},get player(){return player},get active(){return !!raid}}
 })()
