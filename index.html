@@ -8,26 +8,27 @@
     body { margin:0; background:#f3f6ff; color:#202246; font:16px system-ui,sans-serif }
     main { width:min(90%,850px); margin:8vh auto }
     h1 { font-size:clamp(28px,5vw,44px); letter-spacing:-.04em }
-    nav { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); gap:14px }
-    a { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:22px; background:#202246; color:white; border-radius:12px; text-decoration:none; font-weight:650 }
-    a::after { content:"\2192"; color:#a9e3ff }
+    nav { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr)); gap:14px }
+    a { display:flex; align-items:center; gap:14px; padding:10px 18px 10px 10px; min-height:68px; background:#202246; color:white; border-radius:12px; text-decoration:none; font-weight:650 }
+    a img { width:32%; aspect-ratio:16/10; object-fit:cover; border-radius:7px }
+    a:not(:has(img)) { padding-left:22px }
+    a::after { margin-left:auto; content:"\2192"; color:#a9e3ff }
     a:hover, a:focus-visible { background:#38459b }
     a:focus-visible { outline:3px solid #176fd9; outline-offset:3px }
   </style>
 </head>
 <body>
   <main>
-    <h1>Welcome to My Website</h1>
-    <nav aria-label="All pages">
-      <a href="GALAXYRESCUE.HTML">Galaxy Rescue</a>
-      <a href="Game1.html">TAG! Game Guide</a>
-      <a href="bbh.html">Basketball Hub</a>
-      <a href="Fisch.html">Fishing Adventure</a>
-      <a href="ficsh-game.html">Play FICSH</a>
-      <a href="ryz.html">Rivals-Remove</a>
-      <a href="dark.html">My First Page</a>
-      <a href="Jerry.html">Jerry's Fishing Idea</a>
-      <a href="fredrick.html">Fredrick</a>
+    <h1>Winter Club</h1>
+    <h2>Games</h2>
+    <nav aria-label="Game showcases">
+      <a href="Tag.html"><img src="tag-media/chase.jpg" alt="">Tag</a>
+      <a href="Azure_Kitsune.html"><img src="media/trailer.jpg" alt="">Azure Kitsune</a>
+      <a href="GALAXYRESCUE.HTML"><img src="assets/galaxy-rescue.jpg" alt="">Galaxy Rescue</a>
+      <a href="Jujutsu_Kaisen.html">Jujutsu Kaisen</a>
+      <a href="Cursed.html">Cursed</a>
+      <a href="Fisch_Realistic.html"><img src="fisch-media/sunset-cay.png" alt="">FISCH</a>
+      <a href="Stillwater.html">Stillwater</a>
     </nav>
   </main>
 </body>
